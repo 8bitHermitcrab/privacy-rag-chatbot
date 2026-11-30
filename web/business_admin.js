@@ -499,6 +499,8 @@ function drawDocumentsPage(){
     if(t){docState.status=docState.status===t.dataset.dtile?'':t.dataset.dtile;return drawDocumentsPage()}
     const c=e.target.closest('[data-doc-check]');
     if(c){c.checked?docState.sel.add(c.dataset.docCheck):docState.sel.delete(c.dataset.docCheck);return drawDocRows()}
+    const v=e.target.closest('[data-doc-view]');
+    if(v)return openDocumentText(v.dataset.docView);
     const tr=e.target.closest('tr[data-doc]');
     if(tr)openDocumentForm((LIVE_DB?.documents||[]).find(d=>d.document_id===tr.dataset.doc));
   };
@@ -511,7 +513,7 @@ function drawDocRows(){
     <td><b>${esc(d.document_id)}</b></td><td>${esc(d.document_type||'—')}</td><td>${docTeamLabel(d.team_id)}</td><td>${docOwnerLabel(d.owner_employee_id)}</td>
     <td><span class="st ${DOC_STATUS_CLASS[d.metadata_status]||''}">${esc(DOC_STATUS[d.metadata_status]||d.metadata_status)}</span>${docMismatch(d)?' <span class="diffMark" style="background:var(--err-bg);color:var(--err)" title="담당 직원의 팀·확인 상태가 문서와 맞지 않아요">담당 불일치</span>':''}${docInactiveOwner(d)?' <span class="diffMark" title="담당 직원 계정이 퇴사·정지 상태예요">담당자 계정 중지</span>':''}</td>
     <td>${d.updated_at?ymd(new Date(d.updated_at)):'—'}</td>
-    <td><button type="button" class="editBtn" data-doc-edit="${esc(d.document_id)}">수정</button></td></tr>`}).join('')
+    <td style="white-space:nowrap"><button type="button" class="editBtn" data-doc-view="${esc(d.document_id)}">본문</button> <button type="button" class="editBtn" data-doc-edit="${esc(d.document_id)}">수정</button></td></tr>`}).join('')
     :`<tr><td colspan="8" class="emptyRow">조건에 맞는 문서가 없어요.</td></tr>`;
   $('docCount').textContent=`${rows.length}건 표시 · 전체 ${(LIVE_DB?.documents||[]).length}건`;
   const shown=rows.filter(d=>docState.sel.has(d.document_id)).length;
@@ -566,6 +568,19 @@ function docImpact(teamId,ownerId,status){
   let html=`🔍 확정하면 검색 가능: ${parts.join(' + ')||'없음'} → 직원 <b>${viewers.length}명</b>`;
   if(ownerScope==='NONE')html+=`<br>⚠️ 담당 직원의 직책 정책이 '검색 불가'라 담당자 본인은 이 문서를 검색할 수 없어요.`;
   return html+'<br><small>계정이 있는 직원만 실제로 로그인해 검색할 수 있어요.</small>';
+}
+// 문서 본문 보기: 서버가 가명처리된 본문만 보내 줍니다. 토큰(<PERSON_…>)은 색으로 구분해 보여 줍니다.
+async function openDocumentText(id){
+  const d=(LIVE_DB?.documents||[]).find(x=>x.document_id===id)||{};
+  $('sheetBody').innerHTML=`<h3 id="sheetTitle">📄 ${esc(id)} 본문<button class="x" type="button" data-sheet-close aria-label="닫기">×</button></h3><p class="fhint">가명처리된 본문입니다. 내 팀·직책의 복원 정책이 허용한 항목만 <span style="background:#DDF3E4;color:#1F6B3A;border-radius:4px;padding:0 3px">초록색</span>으로 복원되고, 나머지는 <span style="background:#FDEBD8;color:#A84A12;border-radius:4px;padding:0 3px">토큰</span>으로 보입니다.</p><p class="fhint" id="docNote"></p><dl class="dl"><dt>문서 종류</dt><dd>${esc(d.document_type||'—')}</dd><dt>담당 팀</dt><dd>${docTeamLabel(d.team_id)}</dd><dt>상태</dt><dd>${esc(DOC_STATUS[d.metadata_status]||d.metadata_status||'—')}</dd></dl><div id="docText" style="white-space:pre-wrap;line-height:1.7;max-height:60vh;overflow:auto;padding:12px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:14px">불러오는 중…</div><div class="sheetActs"><button class="ghostBtn" data-sheet-close>닫기</button></div>`;
+  $('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');$('sheetBody').querySelector('.x').focus();
+  try{
+    const r=await liveApi(`/api/admin/documents/${encodeURIComponent(id)}/content`);
+    const tokStyle='border-radius:4px;padding:0 3px;font-size:12px',shown=r.restored||{};
+    const mark=t=>{const v=shown[t];return v?`<span title="${esc(t)} · ${v.level==='FULL'?'전체':'일부'} 복원" style="background:#DDF3E4;color:#1F6B3A;${tokStyle}">${esc(v.value)}</span>`:`<span style="background:#FDEBD8;color:#A84A12;font-family:monospace;${tokStyle}">${esc(t)}</span>`};
+    $('docNote').textContent=`${r.restore_note} · 복원 ${Object.keys(shown).length}개`+(Object.keys(shown).length?' · 이 조회는 개인정보 복원 이력에 기록됩니다':'');
+    $('docText').innerHTML=r.masked_text?esc(r.masked_text).replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(_,t)=>mark(`<${t}>`)):'적재된 본문이 없어요. (문서 정보만 있고 rag.chunks 에 청크가 없음)';
+  }catch(error){$('docText').textContent=error.message}
 }
 async function openDocumentForm(d){
   if(!d)return;

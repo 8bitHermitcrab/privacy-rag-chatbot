@@ -219,6 +219,45 @@ def data(request: Request):
         return result
 
 
+
+@router.get('/api/admin/documents/{doc_id}/content')
+def document_content(doc_id: str, request: Request):
+    """문서 관리 화면의 '본문 보기'. 가명처리된 본문 + 보는 사람의 복원 정책이 허용한 표시값.
+
+    - 복원 기준은 챗봇과 같습니다: 보는 사람의 팀·직책 정책(restore_of) + 그 사람이 검색할 수 있는 확정 문서일 때만.
+      (관리 권한이 있어도 자기 검색 범위 밖 문서는 가명 그대로)
+    - 복원 기록(auth.restore_log)을 먼저 남기고, 기록이 실패하면 복원하지 않습니다.
+    - 본문은 가명 그대로 보내고, 화면이 토큰 자리에 표시값을 끼워 넣습니다.
+    """
+    with connection() as conn:
+        current(request, conn, manager=True)
+        if not conn.execute('SELECT 1 FROM rag.document_info WHERE document_id=%s', (doc_id,)).fetchone():
+            raise HTTPException(404, '문서를 찾을 수 없습니다.')
+    from .db import rag_conn          # rag.chunks 는 검색 계정(rag_user)만 읽을 수 있어 그 연결을 씁니다
+    with rag_conn() as rc, rc.cursor() as cur:
+        cur.execute('SELECT chunk_idx, doc_type, masked_text FROM rag.chunks WHERE doc_id=%s ORDER BY chunk_idx', (doc_id,))
+        rows = cur.fetchall()
+    text = '\n\n'.join(r[2] for r in rows)
+    user, allowed = chat_access(request)
+    levels = restore_of(user)
+    restored, note = {}, '복원 권한 없음 (팀·직책 정책)'
+    if any(v != 'NONE' for v in levels.values()):
+        if doc_id not in allowed:
+            note = '내 검색 범위 밖 문서라 복원하지 않음'
+        else:
+            from . import restore
+            try:
+                restored = restore.restore_map(restore.tokens_in(text), levels, restore.fetch_from_vault)
+                if restored:
+                    write_restore_log(user, [doc_id], list(restored), restore.summary(restored))
+                note = '팀·직책 정책에 따라 복원' if restored else '복원할 토큰 없음'
+            except Exception:
+                import logging
+                logging.getLogger(__name__).exception('문서 본문 복원 실패: 가명 그대로 보여줍니다')
+                restored, note = {}, '복원 처리 실패 (가명 그대로 표시)'
+    return {'document_id': doc_id, 'doc_type': rows[0][1] if rows else None, 'chunks': len(rows),
+            'masked_text': text, 'restored': restored, 'restore': levels, 'restore_note': note}
+
 def clean_values(kind, values):
     fields = {
         'users': {'employee_id', 'role_code', 'status', 'can_review_persons'},
