@@ -202,9 +202,49 @@ def manager_ready():
             return response.status==200 and '<title>서버 관리자 · RAG 운영</title>' in body
     except (OSError,UnicodeError):return False
 
+CODE_DIRS=('server_admin','server_admin/web','starter')
+
+def newest_code_time():
+    """관리자 프로그램이 불러 쓰는 소스 중 가장 최근에 바뀐 시각 (git pull 로 받은 파일 포함)."""
+    newest=0.0
+    for folder in CODE_DIRS:
+        for path in (REPO/folder).glob('*'):
+            if path.suffix in ('.py','.html','.js','.css') and path.is_file():
+                newest=max(newest,path.stat().st_mtime)
+    return newest
+
+def stale_managers():
+    """9000 포트의 관리자 프로그램 중 소스가 바뀌기 전에 시작된 것. 화면 파일은 새로 읽지만 API 는 옛 코드라
+    새 메뉴가 'Not Found' 를 내므로 다시 시작해야 합니다. 관리자 프로그램(is_manager)만 대상으로 합니다."""
+    import psutil
+    newest=newest_code_time();found=[]
+    try:
+        for item in psutil.net_connections(kind='tcp'):
+            if item.status==psutil.CONN_LISTEN and item.laddr.port==9000 and item.pid:
+                process=psutil.Process(item.pid)
+                if is_manager(process) and process.create_time()<newest:found.append(process)
+    except psutil.Error:
+        return []
+    return found
+
 def ensure_manager():
     already=existing_manager()
     child=None
+    if already:
+        stale=stale_managers()
+        if stale:
+            import psutil
+            print('  관리자 프로그램 이후에 소스가 바뀌어 관리자 페이지를 다시 시작합니다. (챗봇·분산기·DB 는 그대로, 다시 로그인 필요)',flush=True)
+            for process in stale:
+                try:process.terminate()
+                except psutil.Error:pass
+            _,alive=psutil.wait_procs(stale,timeout=10)
+            for process in alive:
+                try:process.kill()
+                except psutil.Error:pass
+            deadline=time.monotonic()+10
+            while existing_manager() and time.monotonic()<deadline:time.sleep(.25)
+            already=existing_manager()
     if already:
         print('  실행 중인 관리자 페이지를 그대로 사용합니다.',flush=True)
     else:
