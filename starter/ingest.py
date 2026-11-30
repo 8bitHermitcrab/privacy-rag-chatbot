@@ -40,10 +40,51 @@ def chunk(text, max_chars=600):
     return parts or [text]
 
 
+def issue_detail(it):
+    """V6 검토 이유의 부가 정보 (규칙 이름·버린 라벨 등, 원문 없음)"""
+    parts = [f"{k}={it[k]}" for k in ("rule", "dropped_label", "kept_label") if it.get(k)]
+    return ", ".join(parts) or None
+
+
+def masked_pos(pos, records, side):
+    """원문 위치 → 가명 본문 위치. 가명처리 구간 안이면 그 토큰의 앞(side='start')이나 끝(side='end')."""
+    shift = 0
+    for r in sorted(records, key=lambda x: x["start"]):
+        if r["end"] <= pos:                       # 이 위치보다 앞에서 끝난 구간: 길이 차이만큼 밀림
+            shift += len(r["token"]) - (r["end"] - r["start"])
+        elif r["start"] < pos:                    # 구간 안쪽
+            return r["start"] + shift + (0 if side == "start" else len(r["token"]))
+        else:
+            break
+    return pos + shift
+
+
+def joined_pos(pos, chunks, masked):
+    """가명 본문 위치 → 청크를 줄바꿈으로 다시 이은 글의 위치 (청크 경계의 빈 줄이 빠지는 경우를 보정)."""
+    cursor, joined = 0, 0
+    for c in chunks:
+        at = masked.find(c, cursor)
+        if at < 0:
+            break
+        if pos <= at + len(c):
+            return joined + max(pos - at, 0)
+        cursor, joined = at + len(c), joined + len(c) + 1
+    return pos
+
+
+def attach_masked_positions(review_rows, doc_id, records, chunks=None, masked=None):
+    """검토 위치를 가명 본문(청크를 줄바꿈으로 이은 글) 기준으로도 남겨, 화면이 원문 없이 그 자리를 표시하게 합니다."""
+    fix = (lambda p: joined_pos(p, chunks, masked)) if chunks and masked is not None else (lambda p: p)
+    for r in review_rows:
+        if r["doc_id"] == doc_id and r["start"] is not None and r["end"] is not None:
+            r["masked_start"] = fix(masked_pos(r["start"], records, "start"))
+            r["masked_end"] = max(fix(masked_pos(r["end"], records, "end")), r["masked_start"])
+
+
 def attach_review_tokens(review_rows, doc_id, records):
     """검토 구간 → 그 구간이 바뀐 토큰 (가장 많이 겹치는 가명처리 구간). 원문 대신 토큰으로 검토 화면에 보여 줍니다."""
     for r in review_rows:
-        if r["doc_id"] != doc_id or r["start"] is None:
+        if r["doc_id"] != doc_id or r["start"] is None or r["reason"] == "v6_review_required":
             continue
         best = max(records, default=None,
                    key=lambda x: min(x["end"], r["end"]) - max(x["start"], r["start"]))
@@ -61,12 +102,15 @@ def save_review(review_rows, doc_ids):
             return None
         cur.execute("DELETE FROM rag.detect_review WHERE data_version=%s AND status='PENDING' AND doc_id = ANY(%s)",
                     (config.DATA_VERSION, doc_ids))
-        rows = [(config.DATA_VERSION, r["doc_id"], r["reason"], r["label"], r.get("token"), r["start"], r["end"])
-                for r in review_rows if r["start"] is None or r.get("token")]
+        rows = [(config.DATA_VERSION, r["doc_id"], r["reason"], r["label"], r.get("token"), r["start"], r["end"],
+                 r.get("issue_code"), r.get("issue_detail"), r.get("masked_start"), r.get("masked_end"))
+                for r in review_rows if r["reason"] == "v6_review_required" or r.get("token")]
         cur.executemany(
-            """INSERT INTO rag.detect_review (data_version, doc_id, source, label, token, start_pos, end_pos)
-               VALUES (%s, %s, %s, %s, %s, %s, %s)
-               ON CONFLICT (data_version, doc_id, source, (COALESCE(token, '')), (COALESCE(label, ''))) DO NOTHING""", rows)
+            """INSERT INTO rag.detect_review (data_version, doc_id, source, label, token, start_pos, end_pos,
+                                              issue_code, issue_detail, masked_start, masked_end)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+               ON CONFLICT (data_version, doc_id, source, (COALESCE(token, '')), (COALESCE(label, '')),
+                            (COALESCE(issue_code, '')), (COALESCE(start_pos, -1))) DO NOTHING""", rows)
         cur.execute("SELECT count(*) FROM rag.detect_review WHERE data_version=%s AND status='PENDING'", (config.DATA_VERSION,))
         return cur.fetchone()[0]
 
@@ -109,9 +153,11 @@ def main():
         for r in info["review"]:      # 한쪽 탐지기만 잡은 구간: 가리기는 이미 했고, 위치만 검수 대기열에 기록
             review_rows.append({"doc_id": d["id"], "label": r["label"], "start": r["start"], "end": r["end"],
                                 "reason": r["source"], "status": "PENDING"})
-        if info.get("v6_status") == "REVIEW_REQUIRED":
-            review_rows.append({"doc_id": d["id"], "label": None, "start": None, "end": None,
-                                "reason": "v6_review_required", "status": "PENDING"})
+        if info.get("v6_status") == "REVIEW_REQUIRED":   # V6 가 준 검토 이유마다 1행 (이유가 없으면 문서 1행)
+            for it in info.get("v6_issues") or [{}]:
+                review_rows.append({"doc_id": d["id"], "label": None, "start": it.get("start"), "end": it.get("end"),
+                                    "reason": "v6_review_required", "status": "PENDING",
+                                    "issue_code": it.get("code"), "issue_detail": issue_detail(it)})
         staged.append({"id": d["id"], "spans": spans})
 
     rows, mapping, pseudo, collisions = [], {}, [], set()
@@ -119,6 +165,7 @@ def main():
     for d, st in zip(docs, staged):
         masked, records = pii_pipeline.pseudonymize(d["text"], st["spans"])
         attach_review_tokens(review_rows, d["id"], records)
+        attach_masked_positions(review_rows, d["id"], records, chunk(masked, a.max_chars), masked)
         pseudo.append({"id": d["id"], "entities": [
             {k: r[k] for k in ("label", "start", "end", "token")} for r in records]})
         for r in records:

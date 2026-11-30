@@ -304,7 +304,8 @@ def detect_info(text, use_model=True):
         return hyb, {"source": "hybrid_fallback", "review": []}
     from .detect_merge import merge
     spans, review = merge(hyb, v6["spans"])
-    return _drop_overlaps(spans), {"source": "merge", "review": review, "v6_status": v6["status"]}
+    return _drop_overlaps(spans), {"source": "merge", "review": review, "v6_status": v6["status"],
+                                   "v6_issues": v6.get("issues", [])}
 
 
 def _detect_hybrid(text, use_model=True):

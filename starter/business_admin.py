@@ -761,23 +761,37 @@ def person_review_decide(body: ReviewDecision, request: Request):
 DETECT_LABELS = ('person', 'phone_number', 'email', 'address', 'resident_registration_number', 'account_number', 'card_number')
 DETECT_DECISIONS = ('keep', 'not_pii', 'relabel', 'issue', 'undo')
 DETECT_COLS = ('review_id, doc_id, source, label, token, start_pos, end_pos, status, decision, new_label, note, '
-               'decided_by, decided_at, updated_at')
+               'decided_by, decided_at, updated_at, issue_code, issue_detail, masked_start, masked_end')
 
 
-def _detect_rows(cur, where='', params=()):
-    cur.execute(f'SELECT {DETECT_COLS} FROM rag.detect_review WHERE data_version=%s {where} ORDER BY doc_id, start_pos NULLS FIRST, review_id',
+def _detect_rows(cur, where='', params=(), lock=False):
+    cur.execute(f'SELECT {DETECT_COLS} FROM rag.detect_review WHERE data_version=%s {where} '
+                f'ORDER BY doc_id, start_pos NULLS FIRST, review_id{" FOR UPDATE" if lock else ""}',
                 (config.DATA_VERSION, *params))
     names = [c.strip() for c in DETECT_COLS.split(',')]
     return [dict(zip(names, r)) for r in cur.fetchall()]
 
 
-def _snippet(text, token, width=70):
-    """토큰 주변 가명 본문 조각 (원문 없음). 문서 단위 항목이면 앞부분."""
-    if not token or token not in text:
-        return text[:240] + ('…' if len(text) > 240 else '')
-    i = text.index(token)
-    a, b = max(0, i - width), min(len(text), i + len(token) + width)
-    return ('…' if a else '') + text[a:b] + ('…' if b < len(text) else '')
+def _snippet(text, token, width=70, start=None, end=None):
+    """검토 자리 주변 가명 본문 조각 (원문 없음) → {'before','mark','after'}.
+    가명 본문 위치(start·end)가 있으면 그 자리, 없으면 토큰 자리, 둘 다 없으면 문서 앞부분."""
+    if start is None and token and token in text:
+        start = text.index(token)
+        end = start + len(token)
+    if start is None or not 0 <= start <= len(text):
+        head = text[:240] + ('…' if len(text) > 240 else '')
+        return {'before': head, 'mark': '', 'after': ''}
+    end = min(max(end if end is not None else start, start), len(text))
+    a, b = max(0, start - width), min(len(text), end + width)
+    return {'before': ('…' if a else '') + text[a:start], 'mark': text[start:end],
+            'after': text[end:b] + ('…' if b < len(text) else '')}
+
+
+def _masked_document(doc_id):
+    from .db import rag_conn
+    with rag_conn() as rc, rc.cursor() as cur:
+        cur.execute('SELECT masked_text FROM rag.chunks WHERE doc_id=%s ORDER BY chunk_idx', (doc_id,))
+        return '\n'.join(r[0] for r in cur.fetchall())   # 적재 때 줄 단위로 나눈 청크 → 줄바꿈으로 이으면 가명 본문 전체
 
 
 def _detect_table_ready(cur):
@@ -801,8 +815,10 @@ def detect_review_items(request: Request):
             texts[doc_id] = texts.get(doc_id, '') + ('\n' if doc_id in texts else '') + masked
             types[doc_id] = doc_type
     for it in items:
+        it['updated_at'] = str(it['updated_at'])          # 판정 저장 때 그대로 돌려받아 버전 확인 (str 형식으로 맞춤)
+        it['decided_at'] = it['decided_at'].isoformat() if it['decided_at'] else None
         it['doc_type'] = types.get(it['doc_id'])
-        it['context'] = _snippet(texts.get(it['doc_id'], ''), it['token'])
+        it['context'] = _snippet(texts.get(it['doc_id'], ''), it['token'], start=it['masked_start'], end=it['masked_end'])
         it['in_db'] = it['doc_id'] in texts
     return {'data_version': config.DATA_VERSION, 'can_review': bool(user['can_review_persons']), 'items': items}
 
@@ -831,6 +847,37 @@ def detect_review_reveal(review_id: int, request: Request):
     return {'review_id': review_id, 'token': it['token'], 'value': (sorted(originals, key=len, reverse=True) or [normalized])[0]}
 
 
+@router.get('/api/admin/detect-review/item/{review_id}/document')
+def detect_review_document(review_id: int, request: Request, raw: int = 0):
+    """검토 항목이 있는 문서 전체. 기본은 가명 본문, raw=1 이면 토큰 자리를 원래 값으로 (인물 검토 권한 + 기록).
+    같은 문서의 검토 자리(가명 본문 위치)를 함께 돌려줘 화면이 표시합니다."""
+    from .db import rag_conn
+    from . import restore
+    with connection() as conn:
+        user = reviewer(request, conn) if raw else current(request, conn, manager=True)[0]
+        with rag_conn() as rc, rc.cursor() as cur:
+            _detect_table_ready(cur)
+            rows = _detect_rows(cur, 'AND review_id=%s', (review_id,))
+            if not rows:
+                raise HTTPException(404, '검토 항목을 찾을 수 없습니다.')
+            doc_id = rows[0]['doc_id']
+            marks = [{'review_id': r['review_id'], 'start': r['masked_start'], 'end': r['masked_end'], 'token': r['token'],
+                      'issue_code': r['issue_code']} for r in _detect_rows(cur, 'AND doc_id=%s', (doc_id,))]
+        text = _masked_document(doc_id)
+        values = {}
+        if raw:
+            tokens = restore.tokens_in(text)
+            found = restore.fetch_from_vault(tokens) if tokens else {}
+            values = {t: (sorted(o, key=len, reverse=True) or [n])[0] for t, (n, o) in found.items()}
+            log(conn, user['user_id'], 'DETECT_REVIEW_VIEW', '탐지 검토 문서 원문 열람',
+                after={'review_id': review_id, 'doc_id': doc_id, 'tokens': len(values), 'scope': 'document'})
+    for m in marks:          # 토큰 자리 표시는 가명 본문 위치가 없으면 토큰 위치로
+        if m['start'] is None and m['token'] and m['token'] in text:
+            m['start'] = text.index(m['token'])
+            m['end'] = m['start'] + len(m['token'])
+    return {'review_id': review_id, 'doc_id': doc_id, 'masked_text': text, 'marks': marks, 'values': values, 'raw': bool(raw)}
+
+
 class DetectDecision(BaseModel):
     review_id: int
     decision: str
@@ -850,7 +897,7 @@ def detect_review_decide(body: DetectDecision, request: Request):
         user = reviewer(request, conn)
         with rag_conn() as rc, rc.cursor() as cur:
             _detect_table_ready(cur)
-            rows = _detect_rows(cur, 'AND review_id=%s FOR UPDATE', (body.review_id,))
+            rows = _detect_rows(cur, 'AND review_id=%s', (body.review_id,), lock=True)
             if not rows:
                 raise HTTPException(404, '검토 항목을 찾을 수 없습니다.')
             old = rows[0]

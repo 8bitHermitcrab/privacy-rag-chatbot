@@ -50,7 +50,23 @@ def to_spans(result):
         s, e = int(m["start"]), int(m["end"])
         lab = next((x["label"] for x in ents if x["start"] < e and s < x["end"]), "person")
         spans.append({"label": lab, "start": s, "end": e})
-    return {"status": result.get("status"), "spans": spans}
+    return {"status": result.get("status"), "spans": spans, "issues": _issues(result.get("issues", []))}
+
+
+ISSUE_KEYS = ("code", "rule", "start", "end", "dropped_label", "kept_label")
+
+
+def _issues(items):
+    """V6 검토 이유: 코드·규칙·원문 위치·라벨 이름만 (원문 문자열은 V6도 넣지 않지만 키를 한 번 더 거름)"""
+    out = []
+    for it in items or []:
+        row = {k: it.get(k) for k in ISSUE_KEYS if it.get(k) is not None}
+        for k in ("start", "end"):
+            if k in row:
+                row[k] = int(row[k])
+        if row.get("code"):
+            out.append(row)
+    return out
 
 
 def _fail(n, why):
@@ -65,7 +81,8 @@ def _fail(n, why):
 def _clean(r):
     return {"status": r.get("status"),
             "spans": [{"label": s["label"], "start": int(s["start"]), "end": int(s["end"])}
-                      for s in r.get("spans", []) if s.get("label") in LABELS7]}
+                      for s in r.get("spans", []) if s.get("label") in LABELS7],
+            "issues": _issues(r.get("issues", []))}
 
 
 def _close():

@@ -468,11 +468,17 @@ function drVisible(){
   return DR.items.filter(it=>(!DR.source||it.source===DR.source)&&(DR.status==='all'||it.status===DR.status)
     &&(!q||[it.doc_id,it.doc_type||'',String(it.review_id)].some(v=>v.toLowerCase().includes(q))));
 }
+const DR_ISSUE={possible_uncovered_name_suffix:"이름 바로 뒤 '이'가 이름의 일부일 수 있어요",review_only:"이름 끝 글자 경계를 확인해 주세요",
+  review_trailing_postcode:'주소 뒤 우편번호까지 가려야 하는지 확인해 주세요',review_unlabeled_prefix:'우편번호 앞부분이 개인정보 종류 없이 잡혔어요',
+  review_overlap:'주소와 우편번호 구간이 겹쳐요',entity_touches_chunk_edge:'긴 문서를 나눈 경계에 개인정보가 걸쳐 있어요 (잘렸을 수 있음)',
+  span_overlap_discarded:'두 모델이 같은 자리를 다른 종류로 잡아 하나를 버렸어요'};
+const drIssue=it=>it.issue_code?(DR_ISSUE[it.issue_code]||it.issue_code)+(it.issue_detail?` · ${it.issue_detail}`:''):'';
+const drTok=html=>html.replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,'<span class="tok">$&</span>');
 function drContext(it){
-  const shown=DR.shown[it.review_id];
-  return esc(it.context||'').replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(m,t)=>{const tok=`<${t}>`;
-    if(tok!==it.token)return `<span class="tok">${m}</span>`;
-    return shown!=null?`<mark class="sug" title="${esc(tok)}">${esc(shown)}</mark>`:`<mark><span class="tok">${m}</span></mark>`});
+  const c=it.context||{before:'',mark:'',after:''},shown=DR.shown[it.review_id];
+  const mark=c.mark?(shown!=null&&c.mark===it.token?`<mark class="sug" title="${esc(it.token)}">${esc(shown)}</mark>`:`<mark>${drTok(esc(c.mark))}</mark>`)
+    :(drDoc(it)&&it.masked_start!=null?'<mark title="이 자리">▏</mark>':'');
+  return drTok(esc(c.before))+mark+drTok(esc(c.after));
 }
 function drCard(it){
   const doc=drDoc(it),wait=it.status==='PENDING',dis=DR.can?'':' disabled title="인물 검토 권한이 필요해요"';
@@ -480,13 +486,14 @@ function drCard(it){
       ?`<button type="button" class="primaryBtn" data-dr="keep" data-id="${it.review_id}"${dis}>문제 없음</button><button type="button" class="ghostBtn" data-dr="issue" data-id="${it.review_id}"${dis}>문제 있음</button>`
       :`<button type="button" class="primaryBtn" data-dr="keep" data-id="${it.review_id}"${dis}>맞게 가림</button><button type="button" class="ghostBtn" data-dr="not_pii" data-id="${it.review_id}"${dis}>개인정보 아님</button><button type="button" class="ghostBtn" data-dr="relabel" data-id="${it.review_id}"${dis}>종류 다름</button>`)
     :`<button type="button" class="ghostBtn" data-dr="undo" data-id="${it.review_id}"${dis}>대기로 되돌리기</button>`;
-  const reveal=!doc?`<button type="button" class="ghostBtn" data-dr="reveal" data-id="${it.review_id}"${dis}>${DR.shown[it.review_id]!=null?'🙈 다시 가리기':'👁 원문 보기'}</button>`:'';
+  const reveal=(!doc?`<button type="button" class="ghostBtn" data-dr="reveal" data-id="${it.review_id}"${dis}>${DR.shown[it.review_id]!=null?'🙈 다시 가리기':'👁 원문 보기'}</button>`:'')
+    +`<button type="button" class="ghostBtn" data-dr="doc" data-id="${it.review_id}">📄 본문 전체 보기</button>`;
   const meta=wait?'':` · <span class="st-${it.decision==='keep'?'kept':'fixed'}">${esc(drDecisionText(it))}</span>${it.decided_at?' · '+esc(fmtDT(new Date(it.decided_at))):''}${it.note?` · “${esc(it.note)}”`:''}`;
   return `<article class="ditem${wait?'':' done'}" id="dr-${it.review_id}">
     <div class="dhead"><span class="ktag">${esc(DR_SOURCE[it.source]?.[0]||it.source)}</span>${it.label?`<span class="ktag">${esc(DR_LABEL[it.label]||it.label)}</span>`:''}<b>문서 ${esc(it.doc_id)}</b> · ${esc(it.doc_type||'—')} · #${it.review_id}
       · <span class="st-${wait?'wait':'fixed'}">${wait?'대기':'판정함'}</span>${meta}</div>
-    <div class="why">${esc(DR_SOURCE[it.source]?.[1]||'')}${it.in_db?'':' · ⚠ 이 문서가 현재 데이터에 없어요'}</div>
-    <div class="snipRow"><span>${doc?'본문 앞부분':'가린 부분 주변'}</span><div class="snip" style="white-space:pre-wrap">${drContext(it)}</div></div>
+    <div class="why">${esc(drIssue(it)||DR_SOURCE[it.source]?.[1]||'')}${it.in_db?'':' · ⚠ 이 문서가 현재 데이터에 없어요'}</div>
+    <div class="snipRow"><span>${doc?(it.masked_start!=null?'문제 자리 주변':'본문 앞부분'):'가린 부분 주변'}</span><div class="snip" style="white-space:pre-wrap">${drContext(it)}</div></div>
     <div class="dacts">${acts}${reveal}</div></article>`;
 }
 function drDraw(){
@@ -501,6 +508,26 @@ function drDraw(){
   $('dExport').disabled=!DR.can;
   $('dList').innerHTML=DR.error?`<div class="listPanel emptyRow">${esc(DR.error)}</div>`:list.length?list.map(drCard).join('')
     :`<div class="listPanel emptyRow">${DR.status==='PENDING'?'🎉 검토를 기다리는 항목이 없어요.':'해당하는 항목이 없어요.'}</div>`;
+}
+// 문서 전체 보기: 가명 본문 + 같은 문서의 검토 자리 표시. 인물 검토 권한이 있으면 '원문으로 보기'(기록 남음).
+async function drDocument(it,raw=false){
+  $('sheetBody').innerHTML=`<h3 id="sheetTitle">📄 문서 ${esc(it.doc_id)} · 탐지 검토<button class="x" type="button" data-sheet-close aria-label="닫기">×</button></h3>
+    <p class="fhint" id="drDocNote">불러오는 중…</p><div id="drDocText" style="white-space:pre-wrap;line-height:1.75;max-height:62vh;overflow:auto;padding:12px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:14px"></div>
+    <div class="sheetActs"><button class="ghostBtn" data-sheet-close>닫기</button>${DR.can?`<button class="primaryBtn" id="drDocRaw">${raw?'🙈 가명으로 보기':'👁 원문으로 보기'}</button>`:''}</div>`;
+  $('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');$('sheetBody').querySelector('.x').focus();
+  if($('drDocRaw'))$('drDocRaw').onclick=()=>drDocument(it,!raw);
+  try{
+    const r=await liveApi(`/api/admin/detect-review/item/${it.review_id}/document${raw?'?raw=1':''}`),text=r.masked_text||'';
+    const marks=(r.marks||[]).filter(m=>m.start!=null).sort((a,b)=>a.start-b.start||b.end-a.end);
+    let html='',at=0;
+    const piece=t=>esc(t).replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(m,k)=>{const v=r.values?.[`<${k}>`];return v!=null?`<span style="background:#DDF3E4;color:#1F6B3A;border-radius:4px;padding:0 2px" title="&lt;${k}&gt;">${esc(v)}</span>`:`<span class="tok">${m}</span>`});
+    for(const m of marks){if(m.start<at)continue;const cur=m.review_id===it.review_id;
+      html+=piece(text.slice(at,m.start))+`<mark title="#${m.review_id}${m.issue_code?' · '+esc(DR_ISSUE[m.issue_code]||m.issue_code):''}" style="${cur?'outline:2px solid #C9671A;':''}">${m.end>m.start?piece(text.slice(m.start,m.end)):'▏'}</mark>`;at=Math.max(at,m.end)}
+    html+=piece(text.slice(at));
+    $('drDocText').innerHTML=html||'적재된 본문이 없어요.';
+    $('drDocNote').textContent=(raw?'원문으로 보는 중 · 이 열람은 활동기록에 남아요':'가명 본문 · 개인정보는 토큰으로 보여요')+` · 검토 자리 ${marks.length}곳 표시 (테두리: 지금 항목)`;
+    $('drDocText').querySelector('mark[style*="outline"]')?.scrollIntoView({block:'center'});
+  }catch(error){$('drDocNote').textContent=error.message}
 }
 async function drDecide(it,decision){
   const doc=drDoc(it),title=decision==='undo'?'대기로 되돌리기':doc&&decision==='keep'?'문제 없음':DR_DECISION[decision];
@@ -526,6 +553,7 @@ bindDetect=function(){
     const st=e.target.closest('[data-drstatus]');if(st){DR.status=st.dataset.drstatus;return drDraw()}
     const b=e.target.closest('[data-dr]');if(!b||b.disabled)return;
     const it=DR.items.find(x=>String(x.review_id)===b.dataset.id);if(!it)return;
+    if(b.dataset.dr==='doc')return drDocument(it);
     if(b.dataset.dr==='reveal'){
       if(DR.shown[it.review_id]!=null){delete DR.shown[it.review_id];return drDraw()}
       try{const r=await liveApi(`/api/admin/detect-review/item/${it.review_id}/reveal`);DR.shown[it.review_id]=r.value;drDraw()}
