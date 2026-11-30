@@ -78,11 +78,11 @@ function applyLiveData(d){
       employee_id:u.employee_id||'',team:e?.team_id||'',position:e?.position_code||'',joined:new Date(u.created_at),lastLogin:u.last_login_at?new Date(u.last_login_at):null,
       scope:p?.search_scope||'NONE',restore:p?.can_restore||false,policyExists:!!p,history:[],db:u});
   }
-  const actionNames={BOOTSTRAP:'최초 업무 관리자 생성',PASSWORD_RECOVERY:'운영자 비밀번호 복구',PASSWORD_RESET:'초기 비밀번호 재발급',PASSWORD_CHANGED:'본인 비밀번호 변경',LOGIN_FAILED:'로그인 인증 실패',USER_CREATED:'계정 발급',USERS_SAVED:'계정 정보 변경',EMPLOYEES_SAVED:'직원 정보 변경',TEAMS_SAVED:'팀 정보 변경',DOCUMENTS_SAVED:'문서 권한 정보 변경',TEAM_POSITION_POLICY_SAVED:'팀·직책 정책 변경',TEST_DATA_DELETED:'테스트 데이터 삭제',PERSON_REVIEW_VIEW:'인물 검토 원문 열람',PERSON_REVIEW_LINK:'인물 검토 · 기존 PID 연결',PERSON_REVIEW_CREATE:'인물 검토 · 새 PID 생성',PERSON_REVIEW_DISMISS:'인물 검토 · 제외',PERSON_REVIEW_ASSIGN:'인물 검토 · 정보 귀속',PERSON_REVIEW_SHARED:'인물 검토 · 공유 값 표시',PERSON_REVIEW_UNDO:'인물 검토 · 되돌리기'};
+  const actionNames={BOOTSTRAP:'최초 업무 관리자 생성',PASSWORD_RECOVERY:'운영자 비밀번호 복구',PASSWORD_RESET:'초기 비밀번호 재발급',PASSWORD_CHANGED:'본인 비밀번호 변경',LOGIN_FAILED:'로그인 인증 실패',USER_CREATED:'계정 발급',USERS_SAVED:'계정 정보 변경',EMPLOYEES_SAVED:'직원 정보 변경',TEAMS_SAVED:'팀 정보 변경',DOCUMENTS_SAVED:'문서 권한 정보 변경',TEAM_POSITION_POLICY_SAVED:'팀·직책 정책 변경',TEST_DATA_DELETED:'테스트 데이터 삭제',PERSON_REVIEW_VIEW:'인물 검토 원문 열람',DETECT_REVIEW_VIEW:'탐지 검토 원문 열람',DETECT_REVIEW_KEEP:'탐지 판정: 맞음',DETECT_REVIEW_NOT_PII:'탐지 판정: 개인정보 아님',DETECT_REVIEW_RELABEL:'탐지 판정: 종류 다름',DETECT_REVIEW_ISSUE:'탐지 판정: 문서 문제 있음',DETECT_REVIEW_UNDO:'탐지 판정 되돌림',DETECT_REVIEW_EXPORT:'탐지 판정 내보내기',PERSON_REVIEW_LINK:'인물 검토 · 기존 PID 연결',PERSON_REVIEW_CREATE:'인물 검토 · 새 PID 생성',PERSON_REVIEW_DISMISS:'인물 검토 · 제외',PERSON_REVIEW_ASSIGN:'인물 검토 · 정보 귀속',PERSON_REVIEW_SHARED:'인물 검토 · 공유 값 표시',PERSON_REVIEW_UNDO:'인물 검토 · 되돌리기'};
   for(const l of d.logs){
     const target=MEMBERS.find(m=>m.id===l.target_user_id);
     const person=l.action.startsWith('PERSON_REVIEW_');
-    const type=l.action==='PERSON_REVIEW_VIEW'?'PERSON_VIEW':person?'PERSON_FIX':l.action==='TEAM_POSITION_POLICY_SAVED'?'TEAM_POLICY':l.action==='TEAMS_SAVED'?'TEAM_CREATE':l.action==='USERS_SAVED'?'PERMISSION':'DB_EVENT';
+    const type=l.action==='DETECT_REVIEW_VIEW'?'DETECT_VIEW':l.action.startsWith('DETECT_REVIEW_')?'DETECT_FIX':l.action==='PERSON_REVIEW_VIEW'?'PERSON_VIEW':person?'PERSON_FIX':l.action==='TEAM_POSITION_POLICY_SAVED'?'TEAM_POLICY':l.action==='TEAMS_SAVED'?'TEAM_CREATE':l.action==='USERS_SAVED'?'PERMISSION':'DB_EVENT';
     const text=describeLog(l,d);   // DB의 변경 전·후 JSON을 사람이 읽는 문장으로 바꿈 (원본은 l.before_value / l.after_value)
     const row={id:l.log_id,at:new Date(l.changed_at),actor:l.actor,type,action:actionNames[l.action]||l.action,target:target?.login||text.target||l.target_role_code||'—',
       before:text.before,after:text.after,reason:l.reason,detail:'',result:''};
@@ -448,9 +448,95 @@ linkEmployee=async function(e){
 // 직원 카드의 '연결 해제': 일반 계정은 DB 규칙상 직원 연결이 필수라 끊지 않고, 계정 퇴사 처리로 안내합니다.
 unlinkEmployee=function(e){const m=e&&linkedMember(e);if(!m)return toast('연결된 계정이 없어요.');act('retire',m.id)};
 saveFix=dSuggest=dKeep=dEdit=dBulk=function(){unlinked('탐지 수정 결과를 저장·재가명처리하는 기준이 없어 연결을 보류했습니다.')};
-const originalBindDetect=bindDetect;
-bindDetect=function(){originalBindDetect();if($('dSource'))$('dSource').textContent='실제 탐지 검토 데이터 연결 보류 · 예시 후보를 불러오지 않습니다.';if($('dList')&&!DETECTION_REVIEW.length)$('dList').textContent='검토 데이터와 수정 반영 기준을 맞춘 뒤 연결할 예정입니다.';for(const b of $('dStats').querySelectorAll('b'))b.textContent='미연결';$('dNote').textContent='검토 데이터와 수정 결과 저장·재가명처리·재색인 기준은 연결 보류입니다.';const note=$('view').querySelector('.readonly');if(note)note.textContent='원문 보기와 탐지 수정 기능은 연결하지 않았습니다. 예시 문서나 원문은 불러오지 않습니다.'};
-exportFixes=function(){unlinked('탐지 수정 저장 기능을 연결한 뒤 내보내기를 제공합니다.')};
+// ───────── 탐지 검토 (rag.detect_review) ─────────
+// 적재 때 한쪽 탐지기만 잡은 구간 · V6 문서 전체 검토 요청. 구간은 이미 가려서 적재했고, 여기서는 판정을 기록합니다.
+// 목록은 관리자 누구나(가명 문맥만), 원문 보기·판정·내보내기는 인물 검토 권한(can_review_persons)이 있어야 합니다.
+const DR_SOURCE={v6_only:['V6만 탐지','V6는 잡고 하이브리드는 못 잡은 구간'],hybrid_only:['하이브리드만 탐지','하이브리드는 잡고 V6는 못 잡은 구간'],
+  v6_review_required:['문서 전체 검토','V6가 문서 전체 확인을 요청']};
+const DR_LABEL={person:'이름',phone_number:'전화번호',email:'이메일',address:'주소',resident_registration_number:'주민번호',account_number:'계좌번호',card_number:'카드번호'};
+const DR_DECISION={keep:'맞게 가림',not_pii:'개인정보 아님',relabel:'종류 다름',issue:'문제 있음'};
+const DR={items:[],can:false,version:'',status:'PENDING',source:'',q:'',shown:{},error:''};
+const drDoc=it=>it.source==='v6_review_required';
+const drDecisionText=it=>it.decision==='keep'&&drDoc(it)?'문제 없음':it.decision==='relabel'?`종류 다름 → ${DR_LABEL[it.new_label]||it.new_label}`:DR_DECISION[it.decision]||'';
+async function drLoad(){
+  try{const r=await liveApi('/api/admin/detect-review/items');Object.assign(DR,{items:r.items,can:r.can_review,version:r.data_version,error:''})}
+  catch(error){DR.items=[];DR.error=error.message}
+  drDraw();
+}
+function drVisible(){
+  const q=DR.q.trim().toLowerCase();
+  return DR.items.filter(it=>(!DR.source||it.source===DR.source)&&(DR.status==='all'||it.status===DR.status)
+    &&(!q||[it.doc_id,it.doc_type||'',String(it.review_id)].some(v=>v.toLowerCase().includes(q))));
+}
+function drContext(it){
+  const shown=DR.shown[it.review_id];
+  return esc(it.context||'').replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(m,t)=>{const tok=`<${t}>`;
+    if(tok!==it.token)return `<span class="tok">${m}</span>`;
+    return shown!=null?`<mark class="sug" title="${esc(tok)}">${esc(shown)}</mark>`:`<mark><span class="tok">${m}</span></mark>`});
+}
+function drCard(it){
+  const doc=drDoc(it),wait=it.status==='PENDING',dis=DR.can?'':' disabled title="인물 검토 권한이 필요해요"';
+  const acts=wait?(doc
+      ?`<button type="button" class="primaryBtn" data-dr="keep" data-id="${it.review_id}"${dis}>문제 없음</button><button type="button" class="ghostBtn" data-dr="issue" data-id="${it.review_id}"${dis}>문제 있음</button>`
+      :`<button type="button" class="primaryBtn" data-dr="keep" data-id="${it.review_id}"${dis}>맞게 가림</button><button type="button" class="ghostBtn" data-dr="not_pii" data-id="${it.review_id}"${dis}>개인정보 아님</button><button type="button" class="ghostBtn" data-dr="relabel" data-id="${it.review_id}"${dis}>종류 다름</button>`)
+    :`<button type="button" class="ghostBtn" data-dr="undo" data-id="${it.review_id}"${dis}>대기로 되돌리기</button>`;
+  const reveal=!doc?`<button type="button" class="ghostBtn" data-dr="reveal" data-id="${it.review_id}"${dis}>${DR.shown[it.review_id]!=null?'🙈 다시 가리기':'👁 원문 보기'}</button>`:'';
+  const meta=wait?'':` · <span class="st-${it.decision==='keep'?'kept':'fixed'}">${esc(drDecisionText(it))}</span>${it.decided_at?' · '+esc(fmtDT(new Date(it.decided_at))):''}${it.note?` · “${esc(it.note)}”`:''}`;
+  return `<article class="ditem${wait?'':' done'}" id="dr-${it.review_id}">
+    <div class="dhead"><span class="ktag">${esc(DR_SOURCE[it.source]?.[0]||it.source)}</span>${it.label?`<span class="ktag">${esc(DR_LABEL[it.label]||it.label)}</span>`:''}<b>문서 ${esc(it.doc_id)}</b> · ${esc(it.doc_type||'—')} · #${it.review_id}
+      · <span class="st-${wait?'wait':'fixed'}">${wait?'대기':'판정함'}</span>${meta}</div>
+    <div class="why">${esc(DR_SOURCE[it.source]?.[1]||'')}${it.in_db?'':' · ⚠ 이 문서가 현재 데이터에 없어요'}</div>
+    <div class="snipRow"><span>${doc?'본문 앞부분':'가린 부분 주변'}</span><div class="snip" style="white-space:pre-wrap">${drContext(it)}</div></div>
+    <div class="dacts">${acts}${reveal}</div></article>`;
+}
+function drDraw(){
+  if(!$('dList'))return;
+  const all=DR.items,cnt=st=>all.filter(it=>it.status===st).length;
+  $('dStats').innerHTML=[[all.length,'검토 항목'],[cnt('PENDING'),'대기'],[cnt('DECIDED'),'판정함']].map(([n,l])=>`<div><b>${num(n)}</b><span>${l}</span></div>`).join('');
+  $('dTiles').innerHTML=Object.keys(DR_SOURCE).filter(k=>all.some(it=>it.source===k)).map(k=>{const list=all.filter(it=>it.source===k);
+    return `<button type="button" class="tile dtile" data-drsource="${k}" aria-pressed="${DR.source===k}"><div class="t"><span class="ktag">${DR_SOURCE[k][0]}</span></div><div class="n">${list.length}</div><div class="d">${DR_SOURCE[k][1]} · 대기 ${list.filter(it=>it.status==='PENDING').length}건</div></button>`}).join('');
+  $('dStatus').innerHTML=[['PENDING','대기'],['DECIDED','판정함'],['all','전체']].map(([k,l])=>`<button type="button" data-drstatus="${k}" aria-pressed="${DR.status===k}">${l}</button>`).join('');
+  const list=drVisible();
+  $('dNote').textContent=DR.error||`데이터 버전 ${DR.version} · ${list.length}건 표시`+(DR.can?'':' · 원문 보기와 판정은 인물 검토 권한이 있는 관리자만 할 수 있어요');
+  $('dExport').disabled=!DR.can;
+  $('dList').innerHTML=DR.error?`<div class="listPanel emptyRow">${esc(DR.error)}</div>`:list.length?list.map(drCard).join('')
+    :`<div class="listPanel emptyRow">${DR.status==='PENDING'?'🎉 검토를 기다리는 항목이 없어요.':'해당하는 항목이 없어요.'}</div>`;
+}
+async function drDecide(it,decision){
+  const doc=drDoc(it),title=decision==='undo'?'대기로 되돌리기':doc&&decision==='keep'?'문제 없음':DR_DECISION[decision];
+  const fields=(decision==='relabel'?`<label for="fDrLabel">올바른 종류</label><select id="fDrLabel" name="new_label">${Object.entries(DR_LABEL).filter(([k])=>k!==it.label).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`:'')
+    +`<label for="fDrNote">메모${decision==='not_pii'||decision==='issue'?' (필수)':' (선택)'}</label><textarea id="fDrNote" name="note" rows="2" maxlength="500" placeholder="예: 상품명이라 개인정보 아님"></textarea>`;
+  const v=await ask({title:`${title} · 문서 ${it.doc_id} #${it.review_id}`,yes:'저장',fields,
+    text:'판정은 탐지기 개선 근거로 기록되고 활동기록에 남습니다. 이미 가려진 본문은 바뀌지 않아요.',
+    check:v=>(decision==='not_pii'||decision==='issue')&&v.note.length<3?'왜 그렇게 판단했는지 3자 이상 적어 주세요.':''});
+  if(!v)return;
+  try{await liveApi('/api/admin/detect-review/decide',{review_id:it.review_id,decision,expected_updated_at:String(it.updated_at),new_label:v.new_label||null,note:v.note||null});
+    toast(`#${it.review_id} ${title} 저장했어요.`);await drLoad()}
+  catch(error){toast(error.message)}
+}
+bindDetect=function(){
+  $('dQ').oninput=e=>{DR.q=e.target.value;drDraw()};
+  $('dBulk').hidden=true;
+  $('dExport').textContent='⤓ 판정 내보내기 (jsonl)';
+  $('dExport').onclick=()=>{if(DR.can)location.href='/api/admin/detect-review/export'};
+  const note=$('view').querySelector('.readonly');
+  if(note)note.textContent='🔒 가린 부분은 토큰으로만 보여요. [원문 보기]는 그 토큰 하나만 보여 주고, 누가 언제 봤는지 활동기록에 남아요.';
+  $('view').onclick=async e=>{
+    const t=e.target.closest('[data-drsource]');if(t){DR.source=DR.source===t.dataset.drsource?'':t.dataset.drsource;return drDraw()}
+    const st=e.target.closest('[data-drstatus]');if(st){DR.status=st.dataset.drstatus;return drDraw()}
+    const b=e.target.closest('[data-dr]');if(!b||b.disabled)return;
+    const it=DR.items.find(x=>String(x.review_id)===b.dataset.id);if(!it)return;
+    if(b.dataset.dr==='reveal'){
+      if(DR.shown[it.review_id]!=null){delete DR.shown[it.review_id];return drDraw()}
+      try{const r=await liveApi(`/api/admin/detect-review/item/${it.review_id}/reveal`);DR.shown[it.review_id]=r.value;drDraw()}
+      catch(error){toast(error.message)}
+      return;
+    }
+    drDecide(it,b.dataset.dr);
+  };
+  drDraw();drLoad();
+};
+exportFixes=function(){if(DR.can)location.href='/api/admin/detect-review/export'};
 // ── 문서 담당자·팀 확정 (관리자 연결 4단계) ─────────────────────────────────
 // 기존 저장 API(/api/admin/save, kind=documents)를 그대로 씁니다. 서버가 '확정 = 확정된 담당 직원 + 그 직원의 사용 중인 팀' 조건,
 // 동시 수정 충돌(version), 변경 이력을 처리합니다. 문서 본문·개인정보·vault 는 이 화면에서 다루지 않습니다.

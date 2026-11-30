@@ -168,6 +168,9 @@ python -m starter.ingest --data data/holdout_labeled.jsonl --reset
 - 주의: 지금은 `rag.document_info`에 이미 등록된 문서 ID만 적재할 수 있습니다 (`chunks.doc_id` 외래키).
   holdout 문서는 6-1단계에서 자동 등록됩니다. 새 데이터셋 적재는 `ingest.py` 수정 후 가능합니다.
 
+> 탐지기 한쪽만 잡은 구간은 DB `rag.detect_review`에도 등록되어 관리자 화면 **탐지 검토**에서 판정할 수 있습니다.
+> (마이그레이션 0008 필요: `python -m starter.migrate`. 원문 보기·판정은 인물 검토 권한이 있는 관리자만 가능)
+
 ## 8-1. 인물사전 만들기 (동명이인·같은 사람 연결)
 
 적재는 이름 하나를 토큰 하나로만 바꿉니다(`<PERSON_xxxxxxxx>`, 동명이인 구분 없음).

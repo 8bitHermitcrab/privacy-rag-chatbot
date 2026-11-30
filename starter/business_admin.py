@@ -754,3 +754,141 @@ def person_review_decide(body: ReviewDecision, request: Request):
             after={'mention_id': body.mention_id, 'doc_id': result.get('doc_id'), 'action': body.action, 'status': result.get('status'),
                    'pid': result.get('pid'), 'person_deleted': bool(result.get('person_deleted'))})
     return result
+
+
+# ───────── 탐지 검토 (rag.detect_review, 마이그레이션 0008) ─────────
+# 목록: 관리자 누구나 (가명 문맥만). 원문 보기·판정·내보내기: 인물 검토 권한(can_review_persons) 필요, 모두 기록.
+DETECT_LABELS = ('person', 'phone_number', 'email', 'address', 'resident_registration_number', 'account_number', 'card_number')
+DETECT_DECISIONS = ('keep', 'not_pii', 'relabel', 'issue', 'undo')
+DETECT_COLS = ('review_id, doc_id, source, label, token, start_pos, end_pos, status, decision, new_label, note, '
+               'decided_by, decided_at, updated_at')
+
+
+def _detect_rows(cur, where='', params=()):
+    cur.execute(f'SELECT {DETECT_COLS} FROM rag.detect_review WHERE data_version=%s {where} ORDER BY doc_id, start_pos NULLS FIRST, review_id',
+                (config.DATA_VERSION, *params))
+    names = [c.strip() for c in DETECT_COLS.split(',')]
+    return [dict(zip(names, r)) for r in cur.fetchall()]
+
+
+def _snippet(text, token, width=70):
+    """토큰 주변 가명 본문 조각 (원문 없음). 문서 단위 항목이면 앞부분."""
+    if not token or token not in text:
+        return text[:240] + ('…' if len(text) > 240 else '')
+    i = text.index(token)
+    a, b = max(0, i - width), min(len(text), i + len(token) + width)
+    return ('…' if a else '') + text[a:b] + ('…' if b < len(text) else '')
+
+
+def _detect_table_ready(cur):
+    cur.execute("SELECT to_regclass('rag.detect_review')")
+    if cur.fetchone()[0] is None:
+        raise HTTPException(503, '탐지 검토 표가 없습니다. python -m starter.migrate 를 실행한 뒤 문서를 다시 적재하세요.')
+
+
+@router.get('/api/admin/detect-review/items')
+def detect_review_items(request: Request):
+    with connection() as conn:
+        user, _ = current(request, conn, manager=True)
+    from .db import rag_conn
+    with rag_conn() as rc, rc.cursor() as cur:
+        _detect_table_ready(cur)
+        items = _detect_rows(cur)
+        docs = sorted({it['doc_id'] for it in items})
+        cur.execute('SELECT doc_id, doc_type, masked_text FROM rag.chunks WHERE doc_id = ANY(%s) ORDER BY doc_id, chunk_idx', (docs,))
+        texts, types = {}, {}
+        for doc_id, doc_type, masked in cur.fetchall():
+            texts[doc_id] = texts.get(doc_id, '') + ('\n' if doc_id in texts else '') + masked
+            types[doc_id] = doc_type
+    for it in items:
+        it['doc_type'] = types.get(it['doc_id'])
+        it['context'] = _snippet(texts.get(it['doc_id'], ''), it['token'])
+        it['in_db'] = it['doc_id'] in texts
+    return {'data_version': config.DATA_VERSION, 'can_review': bool(user['can_review_persons']), 'items': items}
+
+
+@router.get('/api/admin/detect-review/item/{review_id}/reveal')
+def detect_review_reveal(review_id: int, request: Request):
+    """검토할 그 토큰 하나의 원래 값만 보여 줍니다. 열람할 때마다 DETECT_REVIEW_VIEW 로 기록합니다."""
+    from .db import rag_conn
+    from . import restore
+    with connection() as conn:
+        user = reviewer(request, conn)
+        with rag_conn() as rc, rc.cursor() as cur:
+            _detect_table_ready(cur)
+            rows = _detect_rows(cur, 'AND review_id=%s', (review_id,))
+        if not rows:
+            raise HTTPException(404, '검토 항목을 찾을 수 없습니다.')
+        it = rows[0]
+        if not it['token']:
+            raise HTTPException(400, '문서 단위 항목은 토큰이 없습니다. 문서 관리의 본문 보기를 이용하세요.')
+        found = restore.fetch_from_vault([it['token']])
+        if it['token'] not in found:
+            raise HTTPException(404, '이 토큰의 원래 값이 매핑에 없습니다. 문서를 다시 적재했는지 확인하세요.')
+        normalized, originals = found[it['token']]
+        log(conn, user['user_id'], 'DETECT_REVIEW_VIEW', '탐지 검토 원문 열람',
+            after={'review_id': review_id, 'doc_id': it['doc_id'], 'token': it['token']})
+    return {'review_id': review_id, 'token': it['token'], 'value': (sorted(originals, key=len, reverse=True) or [normalized])[0]}
+
+
+class DetectDecision(BaseModel):
+    review_id: int
+    decision: str
+    expected_updated_at: str = Field(min_length=1, max_length=64)
+    new_label: str | None = None
+    note: str | None = Field(default=None, max_length=500)
+
+
+@router.post('/api/admin/detect-review/decide')
+def detect_review_decide(body: DetectDecision, request: Request):
+    if body.decision not in DETECT_DECISIONS:
+        raise HTTPException(400, '판정 종류를 확인하세요.')
+    if body.decision == 'relabel' and body.new_label not in DETECT_LABELS:
+        raise HTTPException(400, '바꿀 개인정보 종류를 고르세요.')
+    from .db import rag_conn
+    with connection() as conn:
+        user = reviewer(request, conn)
+        with rag_conn() as rc, rc.cursor() as cur:
+            _detect_table_ready(cur)
+            rows = _detect_rows(cur, 'AND review_id=%s FOR UPDATE', (body.review_id,))
+            if not rows:
+                raise HTTPException(404, '검토 항목을 찾을 수 없습니다.')
+            old = rows[0]
+            if str(old['updated_at']) != body.expected_updated_at:
+                raise HTTPException(409, '다른 관리자가 먼저 바꿨습니다. 목록을 새로 불러온 뒤 다시 판정하세요.')
+            doc_level = old['source'] == 'v6_review_required'
+            allowed = ('keep', 'issue') if doc_level else ('keep', 'not_pii', 'relabel')
+            if body.decision != 'undo' and body.decision not in allowed:
+                raise HTTPException(400, '문서 단위 항목은 문제 없음·문제 있음만, 구간 항목은 맞음·개인정보 아님·종류 다름만 고를 수 있습니다.')
+            if body.decision == 'undo':
+                cur.execute('''UPDATE rag.detect_review SET status='PENDING', decision=NULL, new_label=NULL, note=NULL,
+                    decided_by=NULL, decided_at=NULL, updated_at=now() WHERE review_id=%s RETURNING updated_at''', (body.review_id,))
+            else:
+                cur.execute('''UPDATE rag.detect_review SET status='DECIDED', decision=%s, new_label=%s, note=%s,
+                    decided_by=%s, decided_at=now(), updated_at=now() WHERE review_id=%s RETURNING updated_at''',
+                    (body.decision, body.new_label if body.decision == 'relabel' else None,
+                     (body.note or '').strip() or None, user['user_id'], body.review_id))
+            updated = cur.fetchone()[0]
+        log(conn, user['user_id'], 'DETECT_REVIEW_' + body.decision.upper(), (body.note or '').strip() or '탐지 검토 판정',
+            before={'status': old['status'], 'decision': old['decision'], 'new_label': old['new_label']},
+            after={'review_id': body.review_id, 'doc_id': old['doc_id'], 'token': old['token'], 'decision': body.decision,
+                   'new_label': body.new_label if body.decision == 'relabel' else None})
+    return {'ok': True, 'review_id': body.review_id, 'updated_at': str(updated)}
+
+
+@router.get('/api/admin/detect-review/export')
+def detect_review_export(request: Request):
+    """판정한 항목을 jsonl 로 내보냅니다 (원문 없음: 문서 ID·원문 위치·라벨·판정). 탐지기 개선용."""
+    from fastapi.responses import Response
+    from .db import rag_conn
+    with connection() as conn:
+        user = reviewer(request, conn)
+        with rag_conn() as rc, rc.cursor() as cur:
+            _detect_table_ready(cur)
+            rows = _detect_rows(cur, "AND status='DECIDED'")
+        log(conn, user['user_id'], 'DETECT_REVIEW_EXPORT', '탐지 검토 판정 내보내기', after={'count': len(rows)})
+    keys = ('doc_id', 'source', 'label', 'start_pos', 'end_pos', 'token', 'decision', 'new_label', 'note', 'decided_at')
+    body = ''.join(json.dumps({k: (str(r[k]) if k == 'decided_at' and r[k] else r[k]) for k in keys}, ensure_ascii=False) + '\n' for r in rows)
+    name = f'detect_review_{config.DATA_VERSION}.jsonl'
+    return Response(body, media_type='application/x-ndjson', headers={'Content-Disposition': f'attachment; filename="{name}"',
+                                                                      'Cache-Control': 'no-store'})

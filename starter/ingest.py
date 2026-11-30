@@ -40,6 +40,37 @@ def chunk(text, max_chars=600):
     return parts or [text]
 
 
+def attach_review_tokens(review_rows, doc_id, records):
+    """검토 구간 → 그 구간이 바뀐 토큰 (가장 많이 겹치는 가명처리 구간). 원문 대신 토큰으로 검토 화면에 보여 줍니다."""
+    for r in review_rows:
+        if r["doc_id"] != doc_id or r["start"] is None:
+            continue
+        best = max(records, default=None,
+                   key=lambda x: min(x["end"], r["end"]) - max(x["start"], r["start"]))
+        if best and min(best["end"], r["end"]) > max(best["start"], r["start"]):
+            r["token"] = best["token"]
+
+
+def save_review(review_rows, doc_ids):
+    """탐지 검토 대기열을 DB(rag.detect_review)에 남깁니다. 표가 없으면(마이그레이션 0008 전) 건너뜁니다.
+    이번에 적재한 문서의 '대기' 항목만 새로 채우고, 사람이 이미 판정한 항목은 지우지 않습니다."""
+    with db.rag_conn() as conn, conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('rag.detect_review')")
+        if cur.fetchone()[0] is None:
+            print("ⓘ rag.detect_review 표가 없어 탐지 검토 대기열은 파일로만 남깁니다 (python -m starter.migrate 후 다시 적재)")
+            return None
+        cur.execute("DELETE FROM rag.detect_review WHERE data_version=%s AND status='PENDING' AND doc_id = ANY(%s)",
+                    (config.DATA_VERSION, doc_ids))
+        rows = [(config.DATA_VERSION, r["doc_id"], r["reason"], r["label"], r.get("token"), r["start"], r["end"])
+                for r in review_rows if r["start"] is None or r.get("token")]
+        cur.executemany(
+            """INSERT INTO rag.detect_review (data_version, doc_id, source, label, token, start_pos, end_pos)
+               VALUES (%s, %s, %s, %s, %s, %s, %s)
+               ON CONFLICT (data_version, doc_id, source, (COALESCE(token, '')), (COALESCE(label, ''))) DO NOTHING""", rows)
+        cur.execute("SELECT count(*) FROM rag.detect_review WHERE data_version=%s AND status='PENDING'", (config.DATA_VERSION,))
+        return cur.fetchone()[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(config.DATA_DIR / "holdout_labeled.jsonl"))
@@ -87,6 +118,7 @@ def main():
     use_region = region.REGION and not a.no_region
     for d, st in zip(docs, staged):
         masked, records = pii_pipeline.pseudonymize(d["text"], st["spans"])
+        attach_review_tokens(review_rows, d["id"], records)
         pseudo.append({"id": d["id"], "entities": [
             {k: r[k] for k in ("label", "start", "end", "token")} for r in records]})
         for r in records:
@@ -130,6 +162,8 @@ def main():
                    tokens = EXCLUDED.tokens, embedding = EXCLUDED.embedding, doc_type = EXCLUDED.doc_type""",
             [r | {"embedding": v} for r, v in zip(rows, vecs)])
 
+    n_saved = save_review(review_rows, [d["id"] for d in docs])
+
     with db.vault_conn() as conn, conn.cursor() as cur:
         if a.reset:
             cur.execute("TRUNCATE vault.token_map")
@@ -163,6 +197,8 @@ def main():
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         n_docs = len({r["doc_id"] for r in review_rows})
         print(f"검수 대기열 {len(review_rows)}건 (문서 {n_docs}개, 위치만 기록 · 적재는 이미 완료): {review_path}")
+        if n_saved is not None:
+            print(f"  → 관리자 화면 '탐지 검토'에 대기 {n_saved}건 등록 (rag.detect_review, 이미 판정한 항목은 유지)")
 
 
 if __name__ == "__main__":
