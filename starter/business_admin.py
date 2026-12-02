@@ -258,6 +258,60 @@ def document_content(doc_id: str, request: Request):
     return {'document_id': doc_id, 'doc_type': rows[0][1] if rows else None, 'chunks': len(rows),
             'masked_text': text, 'restored': restored, 'restore': levels, 'restore_note': note}
 
+class NewDocument(BaseModel):
+    document_type: str = Field(min_length=1, max_length=50)
+    text: str = Field(min_length=1, max_length=20000)
+    team_id: str = Field(min_length=1, max_length=100)
+    owner_employee_id: str = Field(min_length=1, max_length=100)
+    reason: str = Field(min_length=3, max_length=200)
+
+
+def check_document_owner(conn, team_id, owner_id):
+    """문서 확정 조건: 확정된 담당 직원 + 그 직원이 소속된 사용 중인 팀 (문서 저장 API 와 같은 기준)."""
+    employee = conn.execute('''SELECT e.team_id,e.verification_status,t.is_active
+        FROM auth.employee_info e LEFT JOIN auth.team_info t USING(team_id) WHERE employee_id=%s''', (owner_id,)).fetchone()
+    if not employee or employee['verification_status'] != 'CONFIRMED' or not employee['is_active'] or employee['team_id'] != team_id:
+        raise HTTPException(400, '확정된 담당 직원과 해당 직원의 사용 중인 팀을 선택하세요.')
+
+
+@router.post('/api/admin/documents/new')
+def add_document(body: NewDocument, request: Request):
+    """문서 관리의 '신규 문서 추가'. 본문을 적재 파이프라인으로 넣고(starter.document_add), 고른 팀·담당 직원으로 바로 확정합니다.
+
+    - 원문은 저장하지 않고 활동 기록에도 남기지 않습니다. 기록에는 문서 번호·유형·청크 수·개인정보 종류별 개수만 남깁니다.
+    - 확정 단계가 실패해도 문서는 '미확정'으로 남아 검색되지 않습니다. 문서 관리에서 다시 확정하면 됩니다.
+    """
+    with connection() as conn:
+        current(request, conn, manager=True)
+        check_document_owner(conn, body.team_id, body.owner_employee_id)
+    from . import document_add
+    try:
+        result = document_add.add(body.document_type, body.text)
+    except document_add.DocumentAddError as error:
+        raise HTTPException(400, str(error)) from None
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception('신규 문서 추가 실패')
+        raise HTTPException(500, '문서를 처리하지 못했습니다. 탐지 모델·임베딩 API·DB 연결 상태를 확인해 주세요. 문서는 추가되지 않았습니다.') from None
+    doc_id = result['document_id']
+    try:
+        with connection() as conn:
+            conn.execute('SELECT pg_advisory_xact_lock(%s)', (LOCK_ID,))
+            actor, _ = current(request, conn, manager=True)
+            check_document_owner(conn, body.team_id, body.owner_employee_id)
+            conn.execute('''UPDATE rag.document_info SET team_id=%s,owner_employee_id=%s,metadata_status='CONFIRMED'
+                WHERE document_id=%s''', (body.team_id, body.owner_employee_id, doc_id))
+            log(conn, actor['user_id'], 'DOCUMENT_ADDED', body.reason, None,
+                {'entity': 'documents', 'key': doc_id,
+                 'values': {'document_type': result['document_type'], 'team_id': body.team_id,
+                            'owner_employee_id': body.owner_employee_id, 'metadata_status': 'CONFIRMED'},
+                 'chunks': result['chunks'], 'entities': result['entities']})
+        return {**result, 'confirmed': True}
+    except (HTTPException, psycopg.Error) as error:
+        note = error.detail if isinstance(error, HTTPException) else '확정 저장 중 DB 오류'
+        return {**result, 'confirmed': False, 'note': f'문서는 추가됐지만 확정하지 못했습니다 ({note}). 문서 관리에서 {doc_id} 을(를) 확정해 주세요.'}
+
+
 def clean_values(kind, values):
     fields = {
         'users': {'employee_id', 'role_code', 'status', 'can_review_persons'},

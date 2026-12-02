@@ -25,7 +25,7 @@ const PERSON_ACTION_TEXT={link:'기존 PID에 연결',create:'새 PID 생성',di
 // 화면에는 "검색 범위 본인 담당 문서 → 소속 팀 문서"처럼 바뀐 항목만 보여 줍니다. DB 기록 자체는 바꾸지 않습니다.
 const LOG_FIELD={search_scope:'검색 범위',can_restore:'실명 복원',team_id:'소속 팀',position_code:'직책',verification_status:'확인 상태',
   team_name:'팀 이름',is_active:'사용 여부',role_code:'역할',status:'계정 상태',employee_id:'직원(사번)',owner_employee_id:'담당 직원',
-  metadata_status:'문서 상태',login_id:'아이디',invited:'발급 방식',restore:'복원 항목'};
+  metadata_status:'문서 상태',document_type:'문서 유형',login_id:'아이디',invited:'발급 방식',restore:'복원 항목'};
 const LOG_VALUE={
   search_scope:{OWN:'본인 담당 문서',TEAM:'소속 팀 문서',ALL:'전체 확정 문서',NONE:'검색 불가'},
   can_restore:{true:'허용',false:'불가'},is_active:{true:'사용',false:'미사용'},invited:{true:'회원 초대',false:'직접 발급'},
@@ -78,7 +78,7 @@ function applyLiveData(d){
       employee_id:u.employee_id||'',team:e?.team_id||'',position:e?.position_code||'',joined:new Date(u.created_at),lastLogin:u.last_login_at?new Date(u.last_login_at):null,
       scope:p?.search_scope||'NONE',restore:p?.can_restore||false,policyExists:!!p,history:[],db:u});
   }
-  const actionNames={BOOTSTRAP:'최초 업무 관리자 생성',PASSWORD_RECOVERY:'운영자 비밀번호 복구',PASSWORD_RESET:'초기 비밀번호 재발급',PASSWORD_CHANGED:'본인 비밀번호 변경',LOGIN_FAILED:'로그인 인증 실패',USER_CREATED:'계정 발급',USERS_SAVED:'계정 정보 변경',EMPLOYEES_SAVED:'직원 정보 변경',TEAMS_SAVED:'팀 정보 변경',DOCUMENTS_SAVED:'문서 권한 정보 변경',TEAM_POSITION_POLICY_SAVED:'팀·직책 정책 변경',TEST_DATA_DELETED:'테스트 데이터 삭제',PERSON_REVIEW_VIEW:'인물 검토 원문 열람',PERSON_REVIEW_LINK:'인물 검토 · 기존 PID 연결',PERSON_REVIEW_CREATE:'인물 검토 · 새 PID 생성',PERSON_REVIEW_DISMISS:'인물 검토 · 제외',PERSON_REVIEW_ASSIGN:'인물 검토 · 정보 귀속',PERSON_REVIEW_SHARED:'인물 검토 · 공유 값 표시',PERSON_REVIEW_UNDO:'인물 검토 · 되돌리기'};
+  const actionNames={BOOTSTRAP:'최초 업무 관리자 생성',PASSWORD_RECOVERY:'운영자 비밀번호 복구',PASSWORD_RESET:'초기 비밀번호 재발급',PASSWORD_CHANGED:'본인 비밀번호 변경',LOGIN_FAILED:'로그인 인증 실패',USER_CREATED:'계정 발급',USERS_SAVED:'계정 정보 변경',EMPLOYEES_SAVED:'직원 정보 변경',TEAMS_SAVED:'팀 정보 변경',DOCUMENTS_SAVED:'문서 권한 정보 변경',DOCUMENT_ADDED:'신규 문서 추가',TEAM_POSITION_POLICY_SAVED:'팀·직책 정책 변경',TEST_DATA_DELETED:'테스트 데이터 삭제',PERSON_REVIEW_VIEW:'인물 검토 원문 열람',PERSON_REVIEW_LINK:'인물 검토 · 기존 PID 연결',PERSON_REVIEW_CREATE:'인물 검토 · 새 PID 생성',PERSON_REVIEW_DISMISS:'인물 검토 · 제외',PERSON_REVIEW_ASSIGN:'인물 검토 · 정보 귀속',PERSON_REVIEW_SHARED:'인물 검토 · 공유 값 표시',PERSON_REVIEW_UNDO:'인물 검토 · 되돌리기'};
   for(const l of d.logs){
     const target=MEMBERS.find(m=>m.id===l.target_user_id);
     const person=l.action.startsWith('PERSON_REVIEW_');
@@ -500,6 +500,7 @@ function drawDocumentsPage(){
       <input id="docQ" type="search" placeholder="문서 ID·문서 유형·담당 사번으로 검색" aria-label="문서 검색" value="${esc(docState.q)}">
       <select id="docTeam" aria-label="담당 팀"><option value="">모든 팀</option><option value="NONE">팀 미지정</option>${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)} (${esc(t.team_id)})</option>`).join('')}</select>
       <select id="docType" aria-label="문서 유형"><option value="">모든 문서 유형</option>${types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>
+      <button type="button" class="primaryBtn" id="docAdd" title="본문을 넣으면 개인정보를 토큰으로 바꿔 저장하고 바로 확정합니다. 원문은 저장하지 않습니다.">＋ 신규 문서 추가</button>
       <button type="button" class="ghostBtn" id="docExport">↓ 내보내기</button>
       <button type="button" class="ghostBtn" id="docImport" title="팀원이 채운 문서분류 엑셀(.xlsx)을 그대로 올리면 미리 보기 후 반영합니다 (CSV도 가능)">↑ 분류 결과 반영 (엑셀)</button>
       <input type="file" id="docImportFile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
@@ -519,6 +520,7 @@ function drawDocumentsPage(){
   $('docTeam').onchange=e=>{docState.team=e.target.value;drawDocRows()};
   $('docType').onchange=e=>{docState.type=e.target.value;drawDocRows()};
   $('docExport').onclick=exportDocuments;
+  $('docAdd').onclick=openNewDocument;
   $('docImport').onclick=()=>$('docImportFile').click();
   $('docImportFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importDocumentFile(f)};
   $('docAll').onchange=e=>{for(const d of filteredDocs())e.target.checked?docState.sel.add(d.document_id):docState.sel.delete(d.document_id);drawDocRows()};
@@ -611,6 +613,86 @@ async function openDocumentText(id){
     $('docNote').textContent=`${r.restore_note} · 복원 ${Object.keys(shown).length}개`+(Object.keys(shown).length?' · 이 조회는 개인정보 복원 이력에 기록됩니다':'');
     $('docText').innerHTML=r.masked_text?esc(r.masked_text).replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(_,t)=>mark(`<${t}>`)):'적재된 본문이 없어요. (문서 정보만 있고 rag.chunks 에 청크가 없음)';
   }catch(error){$('docText').textContent=error.message}
+}
+// ── 신규 문서 추가 ─────────────────────────────────────────────────────────
+// 서버(/api/admin/documents/new)가 본문을 탐지 → 가명처리 → 임베딩해 저장하고, 고른 팀·담당 직원으로 바로 확정합니다.
+// 원문은 서버에 저장되지 않고 활동 기록에도 남지 않습니다. 결과로는 가명 본문 미리보기와 개인정보 종류별 개수만 받습니다.
+const NEW_DOC_MAX=20000;
+const NEW_DOC_LABEL={person:'이름',phone_number:'전화번호',phone:'전화번호',email:'이메일',address:'주소',rrn:'주민등록번호',resident_registration_number:'주민등록번호',account_number:'계좌번호',account:'계좌번호',card_number:'카드번호',card:'카드번호'};
+// 오래 걸리는 처리 동안 닫을 수 없는 진행 창을 띄웁니다 (경과 시간 표시). 돌려준 함수를 부르면 닫힙니다.
+function showBusy(title,text){
+  const dlg=$('dlg'),started=Date.now();
+  $('dlgTitle').textContent=title;$('dlgFields').innerHTML='';$('dlgErr').textContent='';
+  $('dlgText').innerHTML=`<p style="margin:0 0 10px">⏳ ${text}</p><p style="margin:0;color:var(--ink2,#666)">경과 <b id="busySec">0</b>초 · 이 창은 처리가 끝나면 자동으로 닫혀요.</p>`;
+  // hidden 속성만으로는 버튼 스타일(display)에 가려지지 않아 직접 숨깁니다. 처리 중에는 누를 버튼이 없어야 합니다.
+  for(const id of ['dlgNo','dlgYes']){$(id).hidden=true;$(id).style.display='none'}
+  dlg.oncancel=e=>e.preventDefault();
+  if(!dlg.open)dlg.showModal();
+  const timer=setInterval(()=>{const n=$('busySec');if(n)n.textContent=Math.round((Date.now()-started)/1000)},1000);
+  return ()=>{clearInterval(timer);for(const id of ['dlgNo','dlgYes']){$(id).hidden=false;$(id).style.display=''}dlg.oncancel=null;if(dlg.open)dlg.close()};
+}
+async function openNewDocument(){
+  if(!LIVE_READY)return toast('DB 목록을 불러온 뒤 다시 시도하세요.');
+  if(LIVE_BUSY)return toast('저장 중입니다. 잠시 기다려 주세요.');
+  const teams=(LIVE_DB?.teams||[]).filter(t=>t.is_active);
+  const types=[...new Set((LIVE_DB?.documents||[]).map(d=>d.document_type).filter(Boolean))].sort();
+  const pending=ask({title:'신규 문서 추가',yes:'추가하고 확정',
+    text:'본문을 넣으면 서버가 <b>개인정보를 찾아 토큰으로 바꾼 뒤</b> 검색용으로 저장하고, 고른 팀·담당 직원으로 <b>바로 확정</b>합니다. <b>원문은 저장하지 않습니다.</b><br>문서 번호는 N0001부터 자동으로 붙고, 처리에 수십 초 걸릴 수 있어요.',
+    fields:`<label for="fNdType">문서 유형</label><input id="fNdType" name="document_type" maxlength="50" list="fNdTypes" placeholder="예: 공지, 출장보고" autocomplete="off"><datalist id="fNdTypes">${types.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`
+      +`<label for="fDocTeam">담당 팀</label><select id="fDocTeam" name="team_id"><option value="">팀 선택</option>${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)} (${esc(t.team_id)})</option>`).join('')}</select>`
+      +`<label for="fDocOwner">담당 직원</label><select id="fDocOwner" name="owner_employee_id"></select><p class="fhint" id="fDocOwnerHint"></p>`
+      +`<label for="fNdText">본문</label><textarea id="fNdText" name="text" rows="10" maxlength="${NEW_DOC_MAX}" placeholder="문서 본문을 붙여 넣거나 아래에서 .txt 파일을 불러오세요."></textarea>`
+      +`<p class="fhint"><button type="button" class="linkBtn" id="fNdFileBtn">📄 .txt 파일 불러오기</button><input type="file" id="fNdFile" accept=".txt,text/plain" hidden> · <span id="fNdCount">0자</span> / ${NEW_DOC_MAX.toLocaleString()}자</p>`
+      +`<div class="warnBox" id="fDocImpact" style="margin:8px 0 10px"></div>`
+      +reasonField('예: 12월 신규 공지 문서 등록'),
+    check:v=>{
+      if(!v.document_type)return '문서 유형을 적어 주세요.';
+      if(!v.team_id||!v.owner_employee_id)return '담당 팀과 담당 직원을 모두 골라 주세요.';
+      if(!docConfirmable(v.team_id,v.owner_employee_id))return '담당 직원은 이 팀에 소속된 확정 직원이어야 합니다.';
+      if(!v.text)return '본문을 넣어 주세요.';
+      if(v.text.length>NEW_DOC_MAX)return `본문은 ${NEW_DOC_MAX.toLocaleString()}자까지 넣을 수 있어요. 나눠서 추가해 주세요.`;
+      if((v.reason||'').length<3)return '사유를 3자 이상 적어 주세요. 활동 기록에 남아요.';
+      return '';
+    }});
+  // ask()가 입력 칸을 바로 그려 두므로, 팀을 고르면 그 팀의 확정 직원으로 담당자 목록을 채웁니다 (문서 수정 창과 같은 규칙).
+  const team=$('fDocTeam'),owner=$('fDocOwner'),hint=$('fDocOwnerHint'),impact=$('fDocImpact'),body=$('fNdText'),count=$('fNdCount');
+  const showImpact=()=>{impact.innerHTML=docImpact(team.value,owner.value,'CONFIRMED')};
+  const sync=()=>{
+    owner.innerHTML=docOwnerOptions(team.value,'');owner.disabled=!team.value;
+    hint.textContent=!team.value?'팀을 고르면 그 팀의 확정 직원이 담당자 후보로 나옵니다.'
+      :owner.options.length>1?'담당자 후보는 이 팀에 소속된 확정 직원입니다.':'이 팀에는 확정된 직원이 없어요. 팀 관리에서 직원을 먼저 확정하세요.';
+    showImpact();
+  };
+  team.onchange=sync;owner.onchange=showImpact;sync();
+  const counter=()=>{count.textContent=body.value.length.toLocaleString()+'자'};
+  body.oninput=counter;
+  $('fNdFileBtn').onclick=()=>$('fNdFile').click();
+  $('fNdFile').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.size>NEW_DOC_MAX*4)return toast('파일이 너무 커요. 나눠서 추가해 주세요.');
+    const t=(await f.text()).replace(/^﻿/,'');
+    if(t.length>NEW_DOC_MAX)toast(`본문이 ${t.length.toLocaleString()}자라 앞 ${NEW_DOC_MAX.toLocaleString()}자만 넣었어요. 나머지는 따로 추가해 주세요.`);
+    body.value=t.slice(0,NEW_DOC_MAX);counter();
+    if(!$('fNdType').value)$('fNdType').value=f.name.replace(/\.txt$/i,'').slice(0,50);
+  };
+  const r=await pending;if(!r)return;
+  LIVE_BUSY=true;
+  const done=showBusy('신규 문서 처리 중','개인정보 탐지 → 토큰으로 바꾸기 → 임베딩 → 저장 순서로 처리하고 있어요.<br>본문 길이에 따라 수십 초 걸릴 수 있어요. 끝나면 결과가 바로 나와요.');
+  let res;
+  try{res=await liveApi('/api/admin/documents/new',{document_type:r.document_type,text:r.text,team_id:r.team_id,owner_employee_id:r.owner_employee_id,reason:r.reason})}
+  catch(error){done();LIVE_BUSY=false;return toast(error.message)}
+  done();LIVE_BUSY=false;
+  try{await liveRefresh()}catch(error){toast(error.message)}
+  const found=Object.entries(res.entities||{}).map(([k,n])=>`${esc(NEW_DOC_LABEL[k]||k)} <b>${n}</b>`).join(' · ')||'찾은 개인정보 없음';
+  const tokStyle='background:#FDEBD8;color:#A84A12;font-family:monospace;border-radius:4px;padding:0 3px;font-size:12px';
+  const preview=esc(res.masked_preview||'').replace(/&lt;([A-Z]+_[0-9a-f]{8})&gt;/g,(_,t)=>`<span style="${tokStyle}">&lt;${t}&gt;</span>`);
+  await ask({title:`신규 문서 ${res.document_id} 추가 ${res.confirmed?'완료':'(미확정)'}`,yes:'확인',cancel:false,
+    text:(res.confirmed?`✅ <b>${esc(res.document_id)}</b>을(를) 추가하고 <b>확정</b>했어요. 지금부터 정책에 맞는 직원이 챗봇에서 검색할 수 있어요.`
+        :`⚠️ ${esc(res.note||'문서는 추가됐지만 확정하지 못했어요.')}`)
+      +`<br>청크 <b>${res.chunks}</b>개 · 찾은 개인정보: ${found}`
+      +(res.review?`<br>탐지기 의견이 갈린 위치 ${res.review}곳은 토큰으로 가렸어요.`:'')
+      +`<br><small>같은 사람·동명이인 연결(인물사전)은 다음에 인물사전을 다시 만들 때 반영돼요.</small>`
+      +`<div style="white-space:pre-wrap;line-height:1.7;max-height:40vh;overflow:auto;padding:10px;margin-top:10px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:13px">${preview}${res.preview_truncated?'\n…':''}</div>`});
 }
 async function openDocumentForm(d){
   if(!d)return;

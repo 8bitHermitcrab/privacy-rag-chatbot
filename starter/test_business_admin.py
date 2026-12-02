@@ -495,5 +495,57 @@ class BusinessTest(unittest.TestCase):
 
 
 
+    def test_23_new_document_confirmed_with_owner_check_and_no_text_in_log(self):
+        from starter import document_add
+        team = 'nd-team-' + self.suffix
+        other = 'nd-other-' + self.suffix
+        emp = 'nd-emp-' + self.suffix
+        for t in (team, other):
+            self.conn.execute('INSERT INTO auth.team_info(team_id,team_name) VALUES (%s,%s)', (t, t))
+        self.conn.execute("INSERT INTO auth.employee_info(employee_id,position_code,team_id,verification_status) VALUES (%s,%s,%s,'CONFIRMED')", (emp, '사원', team))
+        row = self.conn.execute('SELECT document_id FROM rag.document_info ORDER BY document_id LIMIT 1').fetchone()
+        if not row:
+            self.skipTest('확정 단계를 검증할 문서가 없습니다.')
+        secret = '홍길동 010-9876-5432'
+        fake = {'document_id': row['document_id'], 'document_type': '공지', 'chunks': 2, 'characters': 30,
+                'entities': {'person': 1, 'phone_number': 1}, 'review': 0, 'detector': ['hybrid'],
+                'masked_preview': '<PERSON_0a1b2c3d>', 'preview_truncated': False}
+        body = lambda **kw: b.NewDocument(**{'document_type': '공지', 'text': secret, 'team_id': team,
+                                            'owner_employee_id': emp, 'reason': '신규 문서 추가 검증', **kw})
+        # 담당 직원의 팀과 다른 팀이면 처리(탐지·임베딩) 전에 막습니다.
+        with patch.object(document_add, 'add') as add:
+            with self.assertRaises(HTTPException) as error:
+                b.add_document(body(team_id=other), self.request())
+            self.assertEqual(error.exception.status_code, 400)
+            add.assert_not_called()
+        # 키 교체 중 같은 처리 오류는 400 으로 그대로 보여 줍니다.
+        with patch.object(document_add, 'add', side_effect=document_add.DocumentAddError('키 교체 중')):
+            with self.assertRaises(HTTPException) as error:
+                b.add_document(body(), self.request())
+            self.assertEqual((error.exception.status_code, error.exception.detail), (400, '키 교체 중'))
+        # 관리 권한이 없으면 처리하지 않습니다.
+        staff_emp = 'nd-staff-emp-' + self.suffix
+        self.conn.execute("INSERT INTO auth.employee_info(employee_id,position_code,team_id,verification_status) VALUES (%s,%s,%s,'CONFIRMED')", (staff_emp, '사원', team))
+        staff = self.conn.execute("""INSERT INTO auth.user_info(login_id,password_hash,employee_id,role_code,must_change_password)
+            VALUES (%s,%s,%s,'STAFF',false) RETURNING user_id""", ('nd-staff-' + self.suffix, b.password_hash('검증용비밀번호_충분한길이123'), staff_emp)).fetchone()['user_id']
+        with patch.object(document_add, 'add') as add:
+            with self.assertRaises(HTTPException):
+                b.add_document(body(), self.request(staff))
+            add.assert_not_called()
+        # 정상: 추가 후 고른 팀·담당 직원으로 확정, 기록에는 원문이 없음
+        with patch.object(document_add, 'add', return_value=fake) as add:
+            res = b.add_document(body(), self.request())
+        add.assert_called_once_with('공지', secret)
+        self.assertTrue(res['confirmed'])
+        doc = self.conn.execute('SELECT team_id,owner_employee_id,metadata_status FROM rag.document_info WHERE document_id=%s', (row['document_id'],)).fetchone()
+        self.assertEqual((doc['team_id'], doc['owner_employee_id'], doc['metadata_status']), (team, emp, 'CONFIRMED'))
+        logged = self.conn.execute("""SELECT after_value,reason FROM auth.permission_change_log
+            WHERE action='DOCUMENT_ADDED' ORDER BY log_id DESC LIMIT 1""").fetchone()
+        self.assertEqual(logged['after_value']['key'], row['document_id'])
+        self.assertEqual(logged['after_value']['entities'], {'person': 1, 'phone_number': 1})
+        self.assertNotIn('홍길동', json.dumps(logged, ensure_ascii=False, default=str))
+        self.assertNotIn('9876', json.dumps(logged, ensure_ascii=False, default=str))
+
+
 if __name__ == '__main__':
     unittest.main()
