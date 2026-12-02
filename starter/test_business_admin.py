@@ -199,6 +199,32 @@ class BusinessTest(unittest.TestCase):
         self.conn.execute('UPDATE auth.team_info SET is_active=false WHERE team_id=%s',(team,))
         self.assertEqual(b.allowed_documents(self.request(uid)),[])
 
+    def test_14b_all_scope_searches_every_confirmed_document(self):
+        """ALL(DB 0008): 팀 조건 없이 확정 문서 전체. 직원 확정·팀 사용 조건과 복원 규칙은 그대로."""
+        team = 'all-team-' + self.suffix
+        emp = 'all-emp-' + self.suffix
+        self.conn.execute('INSERT INTO auth.team_info(team_id,team_name) VALUES (%s,%s)', (team, team))
+        self.conn.execute("INSERT INTO auth.employee_info(employee_id,team_id,position_code,verification_status) VALUES (%s,%s,'팀장','CONFIRMED')", (emp,team))
+        uid = self.conn.execute("INSERT INTO auth.user_info(login_id,password_hash,employee_id,role_code,must_change_password) VALUES (%s,%s,%s,'STAFF',false) RETURNING user_id", ('all-user-' + self.suffix,b.password_hash('직원검증용비밀번호_12345'),emp)).fetchone()['user_id']
+        b.save_team_policies(b.TeamPolicyBatch(team_id=team,policies=[b.TeamPolicyRow(position_code='팀장',search_scope='ALL')],reason='전체 문서 검색 정책 검증'),self.request())
+        self.assertEqual(self.conn.execute("SELECT search_scope FROM auth.team_position_policy WHERE team_id=%s",(team,)).fetchone()['search_scope'],'ALL')
+        from starter import db
+        rag=Mock()
+        rag.__enter__=Mock(return_value=rag)
+        rag.__exit__=Mock(return_value=False)
+        rag.execute.return_value.fetchall.return_value=[('doc-a',),('doc-b',)]
+        with patch.object(db,'rag_conn',return_value=rag):
+            self.assertEqual(b.allowed_documents(self.request(uid)),['doc-a','doc-b'])
+        sql=rag.execute.call_args.args[0]
+        self.assertIn("metadata_status='CONFIRMED'",sql)
+        self.assertNotIn('team_id',sql)
+        self.assertNotIn('owner_employee_id',sql)
+        # 복원 항목을 주지 않았으므로 ALL 이어도 복원은 없음
+        self.assertEqual(set(b.me(self.request(uid,method='GET'))['restore'].values()),{'NONE'})
+        # 팀을 끄면 ALL 이어도 검색 차단
+        self.conn.execute('UPDATE auth.team_info SET is_active=false WHERE team_id=%s',(team,))
+        self.assertEqual(b.allowed_documents(self.request(uid)),[])
+
     def test_15_password_change_and_attempt_limit(self):
         name = 'password-test-' + self.suffix
         uid = self.conn.execute("INSERT INTO auth.user_info(login_id,password_hash,role_code,must_change_password) VALUES (%s,%s,'ADMIN',false) RETURNING user_id", (name,b.password_hash('검증용비밀번호_충분한길이123'))).fetchone()['user_id']
@@ -375,7 +401,7 @@ class BusinessTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             b.save_team_policies(b.TeamPolicyBatch(team_id=team,policies=[b.TeamPolicyRow(position_code='대리',search_scope='OWN'),b.TeamPolicyRow(position_code='대리',search_scope='TEAM')],reason='중복 직책 차단 검증'),self.request())
         with self.assertRaises(HTTPException):
-            b.save_team_policies(b.TeamPolicyBatch(team_id=team,policies=[b.TeamPolicyRow(position_code='대리',search_scope='ALL')],reason='허용되지 않은 범위 검증'),self.request())
+            b.save_team_policies(b.TeamPolicyBatch(team_id=team,policies=[b.TeamPolicyRow(position_code='대리',search_scope='EVERYTHING')],reason='허용되지 않은 범위 검증'),self.request())
 
     def test_20_batch_preserves_restore_and_none_disables_it(self):
         team='batch-restore-'+self.suffix

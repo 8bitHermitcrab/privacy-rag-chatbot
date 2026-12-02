@@ -119,7 +119,7 @@ fetch("/api/info").then(r => r.json()).then(i => {
 }).catch(() => {});
 
 // ── 로그인한 직원 정보 · 로그아웃 (로그아웃하면 로그인 화면 /login 으로 이동) ──
-const SCOPE = {OWN: "본인 담당 문서", TEAM: "소속 팀 문서", NONE: "검색 불가"};
+const SCOPE = {OWN: "본인 담당 문서", TEAM: "소속 팀 문서", ALL: "전체 확정 문서", NONE: "검색 불가"};
 let staffCsrf = "";
 async function loadMe(){
   let r;

@@ -27,7 +27,7 @@ const LOG_FIELD={search_scope:'검색 범위',can_restore:'실명 복원',team_i
   team_name:'팀 이름',is_active:'사용 여부',role_code:'역할',status:'계정 상태',employee_id:'직원(사번)',owner_employee_id:'담당 직원',
   metadata_status:'문서 상태',login_id:'아이디',invited:'발급 방식',restore:'복원 항목'};
 const LOG_VALUE={
-  search_scope:{OWN:'본인 담당 문서',TEAM:'소속 팀 문서',NONE:'검색 불가'},
+  search_scope:{OWN:'본인 담당 문서',TEAM:'소속 팀 문서',ALL:'전체 확정 문서',NONE:'검색 불가'},
   can_restore:{true:'허용',false:'불가'},is_active:{true:'사용',false:'미사용'},invited:{true:'회원 초대',false:'직접 발급'},
   verification_status:{PENDING:'확인 전',CONFIRMED:'직원 확정',REVIEW_REQUIRED:'검토 필요'},
   metadata_status:{PENDING:'미확정',CONFIRMED:'확정',REVIEW_REQUIRED:'검토 필요'},
@@ -124,7 +124,7 @@ effective=function(m,over={}){
   const enabled=v.db?.status==='ACTIVE'&&v.identity==='HR_VERIFIED'&&LIVE_DB.teams.find(t=>t.team_id===v.team)?.is_active;
   return {scope:enabled?(p?.search_scope||'NONE'):'NONE',restore:false,kinds:[],financial:false,manage:v.role==='ADMIN',scopeCapped:!enabled,restoreCapped:!!p?.can_restore,restoreWhy:p?.can_restore?'복원 기능 미연결':''};
 };
-canDoList=function(e,team){return [[e.scope!=='NONE',e.scope==='TEAM'?`${team}의 확정 문서 검색`:e.scope==='OWN'?'본인 담당 확정 문서 검색':'현재 검색 권한 없음'],[false,'금융 문서별 세부 정책은 연결 보류'],[false,'복원 여부는 팀 권한 설정의 7종 항목을 따름'],[e.manage,e.manage?'계정·팀 관리 권한 있음':'계정 관리 권한 없음']]};
+canDoList=function(e,team){return [[e.scope!=='NONE',e.scope==='ALL'?'모든 팀의 확정 문서 검색':e.scope==='TEAM'?`${team}의 확정 문서 검색`:e.scope==='OWN'?'본인 담당 확정 문서 검색':'현재 검색 권한 없음'],[false,'금융 문서별 세부 정책은 연결 보류'],[false,'복원 여부는 팀 권한 설정의 7종 항목을 따름'],[e.manage,e.manage?'계정·팀 관리 권한 있음':'계정 관리 권한 없음']]};
 lockReason=function(m){return m.db.status==='ACTIVE'?'':'현재 '+STATUS[m.status].label+' 상태입니다.'};
 // 계정 상태 변경: 정지(LOCKED)·퇴사(RETIRED)·다시 사용(ACTIVE). DB가 허용하는 상태값만 씁니다.
 // 일반 직원 계정은 DB 규칙상 직원 연결을 끊을 수 없어서, '연결 해제' 대신 퇴사 처리로 로그인을 막습니다.
@@ -286,7 +286,7 @@ function employeeFields(e){
     +reasonField(e?'예: 인사팀 확인 후 소속 팀 변경':'예: 신규 입사자 등록');
 }
 // ── 소속 팀·직책·확인 상태를 바꿀 때의 영향 (allowed_documents 와 같은 규칙으로 계산) ──
-const SCOPE_TEXT={OWN:'본인 담당 문서',TEAM:'소속 팀 문서',NONE:'검색 불가'};
+const SCOPE_TEXT={OWN:'본인 담당 문서',TEAM:'소속 팀 문서',ALL:'전체 확정 문서',NONE:'검색 불가'};
 const ownedDocs=empId=>(LIVE_DB?.documents||[]).filter(d=>d.owner_employee_id===empId);
 function scopeFor(teamId,pos,status){
   if(status!=='CONFIRMED'||!teamId||!(LIVE_DB?.teams||[]).find(t=>t.team_id===teamId)?.is_active)return 'NONE';
@@ -369,7 +369,7 @@ drawTeamList=function(){originalDrawTeamList();for(const tr of $('tTeamBody').qu
 policyChips=function(p){const positions=p.positions||[];return `<span class="pchip scope">직책 정책 ${positions.length}개</span><span class="pchip">금융 미연결</span><span class="pchip">복원 허용 직책 ${positions.filter(x=>x.can_restore&&x.search_scope!=='NONE').length}개</span>`};
 policyText=function(p){return `직책별 정책 ${(p.positions||[]).length}개 · 금융 문서 정책은 미연결`};
 let teamPolicyEditor=null;
-const TEAM_SCOPE_LABEL={TEAM:'소속 팀 전체 문서',OWN:'본인 담당 문서',NONE:'검색 불가'};
+const TEAM_SCOPE_LABEL={ALL:'모든 팀의 확정 문서',TEAM:'소속 팀 전체 문서',OWN:'본인 담당 문서',NONE:'검색 불가'};
 // 개인정보 7종 복원 수준. 마킹은 항상 7종 모두 하며, 여기서는 화면에 되돌려 보여줄 범위만 정합니다.
 const RESTORE_KINDS=['person','phone','email','address','rrn','account','card'];
 const RESTORE_KIND_LABEL={person:'이름',phone:'전화번호',email:'이메일',address:'주소',rrn:'주민번호',account:'계좌',card:'카드'};
