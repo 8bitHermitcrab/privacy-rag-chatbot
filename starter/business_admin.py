@@ -428,6 +428,8 @@ def reset_password(user_id: int, body: ResetPassword, request: Request):
 RESTORE_KINDS = ('person', 'phone', 'email', 'address', 'rrn', 'account', 'card')
 RESTORE_PARTIAL_ONLY = ('rrn', 'account', 'card')
 RESTORE_LEVELS = ('NONE', 'PARTIAL', 'FULL')
+# 검색 범위: 본인 담당(OWN) / 소속 팀(TEAM) / 모든 팀의 확정 문서(ALL, DB 0008) / 검색 불가(NONE)
+SEARCH_SCOPES = ('OWN', 'TEAM', 'ALL', 'NONE')
 NO_RESTORE = {kind: 'NONE' for kind in RESTORE_KINDS}
 
 
@@ -482,7 +484,7 @@ class TeamPositionPolicy(BaseModel):
 
 @router.post('/api/admin/policies')
 def save_policy(body: TeamPositionPolicy, request: Request):
-    if body.search_scope not in ('OWN', 'TEAM', 'NONE') or not body.position_code.strip():
+    if body.search_scope not in SEARCH_SCOPES or not body.position_code.strip():
         raise HTTPException(400, '직책과 검색 범위를 확인하세요.')
     if body.can_restore and body.search_scope == 'NONE':
         raise HTTPException(400, '검색 불가 정책에는 복원을 허용할 수 없습니다.')
@@ -541,8 +543,8 @@ def save_team_policies(body: TeamPolicyBatch, request: Request):
     for row in body.policies:
         if not row.position_code.strip() or row.position_code != row.position_code.strip():
             raise HTTPException(400, '직책을 입력하고 앞뒤 공백을 제거하세요.')
-        if row.search_scope not in ('OWN', 'TEAM', 'NONE'):
-            raise HTTPException(400, '검색 범위는 본인 담당·소속 팀·검색 불가 중 선택하세요.')
+        if row.search_scope not in SEARCH_SCOPES:
+            raise HTTPException(400, '검색 범위는 본인 담당·소속 팀·전체 확정 문서·검색 불가 중 선택하세요.')
         checked_restore(row.restore, row.search_scope)
     try:
         with connection() as conn:
@@ -590,6 +592,11 @@ def chat_access(request):
     if user['search_scope'] == 'NONE' or user['verification_status'] != 'CONFIRMED' or not user['team_active']:
         return user, []
     from .db import rag_conn
+    if user['search_scope'] == 'ALL':
+        # 관리팀처럼 ALL 정책을 받은 직책: 모든 팀의 확정 문서. 직원 확정·팀 사용 조건은 위에서 똑같이 확인합니다.
+        with rag_conn() as conn:
+            return user, [r[0] for r in conn.execute(
+                "SELECT document_id FROM rag.document_info WHERE metadata_status='CONFIRMED'").fetchall()]
     column, value = ('owner_employee_id', user['employee_id']) if user['search_scope'] == 'OWN' else ('team_id', user['team_id'])
     with rag_conn() as conn:
         return user, [r[0] for r in conn.execute(f"SELECT document_id FROM rag.document_info WHERE metadata_status='CONFIRMED' AND {column}=%s", (value,)).fetchall()]
