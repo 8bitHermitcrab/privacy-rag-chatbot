@@ -37,7 +37,7 @@ def chunk(text, max_chars=600):
             cur = f"{cur}\n{line}" if cur else line
     if cur.strip():
         parts.append(cur)
-    return parts or [text]
+    return parts or ([text] if text.strip() else [])   # 빈 문서는 청크 없음 (임베딩 API가 빈 글을 거부)
 
 
 def prepare_docs(docs, max_chars=600, use_region=None):
