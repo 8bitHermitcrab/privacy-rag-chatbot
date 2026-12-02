@@ -168,9 +168,8 @@ def search(query, k=10, conn=None, mode=None, allowed_doc_ids=None):
                         if regions else [])              # 예: '윤선영 고객 서울 구로구' → 그 지역의 윤선영 먼저
                 allhit = _fetch(cur, "WHERE tokens @> %s::text[]", (q_tokens,), vec, k * 3, allowed_doc_ids)
                 anyhit = _fetch(cur, "WHERE tokens && %s::text[]", (q_tokens,), vec, k * 3, allowed_doc_ids)
-                docs = _merge([both, allhit, anyhit, reghit, semantic], k)
                 cues = query_roles(masked_q) if ROLE_RERANK else {}
-                docs = _merge([_rerank(allhit, cues), _rerank(anyhit, cues), semantic], k)
+                docs = _merge([_rerank(both, cues), _rerank(allhit, cues), _rerank(anyhit, cues), reghit, semantic], k)
             elif mode == "v4":
                 anyhit = _fetch(cur, "WHERE tokens && %s::text[]", (q_tokens,), vec, POOL, allowed_doc_ids)
                 pool = {}
