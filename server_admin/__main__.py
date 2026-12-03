@@ -332,6 +332,9 @@ def main():
     modes.add_argument('--start',action='store_true',help='DB 확인 후 관리자 실행')
     modes.add_argument('--setup',action='store_true',help='최초 관리자 계정 준비')
     modes.add_argument('--prepare-monitor',action='store_true',help='DB 버전 조회 계정 준비 (일회성 유지보수)')
+    modes.add_argument('--setup-cloud',action='store_true',help='클라우드 구성 등록 (loadbalancer 에서 실행, --node node1=IP --node node2=IP)')
+    parser.add_argument('--node',action='append',default=[],help='클라우드 챗봇 서버: node1=172.31.x.x')
+    parser.add_argument('--ssh-user',default='ubuntu')
     parser.add_argument('--port',type=int,default=9000)
     parser.add_argument('--no-browser',action='store_true')
     parser.add_argument('--username',default='serveradmin')
@@ -343,6 +346,12 @@ def main():
         if args.setup:
             from .security import setup_account
             setup_account(username=args.username,generate=args.generate,reset=args.reset)
+        elif args.setup_cloud:
+            from .operations import setup_cloud, OperationError
+            hosts=dict(item.split('=',1) for item in args.node if '=' in item)
+            try:config=setup_cloud(hosts,args.ssh_user)
+            except OperationError as exc:raise StartError(str(exc)) from None
+            print('클라우드 구성 등록 완료: '+', '.join(f"{n}={c['host']}:{c['port']}" for n,c in config['nodes'].items())+' · Nginx 설정 적용',flush=True)
         elif args.prepare_monitor:
             from .operations import bootstrap_monitor
             bootstrap_monitor()

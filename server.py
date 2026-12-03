@@ -170,13 +170,30 @@ const response=await originalFetch(input,options);if(typeof input==='string'&&in
     return HTMLResponse(html.replace('<head>', '<head>' + bootstrap, 1), headers={'Cache-Control': 'no-store'})
 
 
+# 서버 관리자가 재시작 전에 '처리 중인 요청이 끝났는지' 확인하는 값 (클라우드: 분산기 밖 내부 주소로만 조회)
+IN_FLIGHT = {'active': 0, 'requests': 0}
+
+
+@app.get('/__node/active', include_in_schema=False)
+def node_active():
+    """처리 중인 요청 수 (이 조회 자체는 세지 않음). Nginx 는 /__node/ 를 외부에 내보내지 않습니다."""
+    return {'active': IN_FLIGHT['active'], 'requests': IN_FLIGHT['requests'], 'data_version': config.DATA_VERSION}
+
+
 @app.middleware('http')
 async def business_headers(request, call_next):
     import psycopg
+    counted = not request.url.path.startswith('/__node/')
+    if counted:
+        IN_FLIGHT['active'] += 1
+        IN_FLIGHT['requests'] += 1
     try:
         response = await call_next(request)
     except (psycopg.Error, FileNotFoundError):
         response = JSONResponse({'detail': 'DB 또는 업무 계정 설정을 확인하세요.'}, status_code=503)
+    finally:
+        if counted:
+            IN_FLIGHT['active'] -= 1
     if request.url.path.startswith('/api/') or request.url.path in ('/admin', '/login', '/start', '/chat', '/simple'):
         response.headers['X-RAG-Data-Version'] = config.DATA_VERSION   # 분산기 모니터링이 서버별 데이터 버전을 기록
         response.headers['Cache-Control'] = 'no-store'
