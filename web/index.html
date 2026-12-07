@@ -273,7 +273,9 @@ function answerHtml(res){
     return `<div class="doc"><b>${i + 1}. ${esc(d.doc_id)}</b> · 점수 ${Number(d.score).toFixed(3)} ${hit ? '<span class="key">🔑 이름표 일치</span>' : ""}<pre>${chips(d.masked_text)}</pre></div>`;
   }).join("");
   const tokens = [...qt].map(chips).join(" ") || "없음 (의미 검색만 했어요)";
-  const body = res.answer ? br(chips(res.answer.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")) : "LLM 키가 없어서 답변 대신 찾은 자료만 보여드려요.";
+  const body = res.answer ? br(chips(res.answer.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"))
+    : docs.length ? "답변을 정리하지 못해서, 찾은 자료만 보여드려요."
+    : "질문과 관련된 기록을 찾지 못했어요. 이름, 날짜, 업무 내용을 조금 더 넣어 다시 물어봐 주세요.";
   return `<span class="who">🦁 어흥이</span>${body}
     <span class="tail">💡 주황색 이름표는 개인정보를 숨긴 표시예요.${Object.keys(shown).length ? " 초록색은 권한에 따라 원래 값(전체 또는 일부)을 보여 준 거예요." : ""}</span>
     <details><summary>어흥이가 찾은 자료 보기 (${docs.length}건)</summary>
