@@ -185,6 +185,9 @@ def search(query, k=10, conn=None, mode=None, allowed_doc_ids=None):
     finally:
         if own:
             conn.close()
+    keys = set(q_tokens) | set(regions)
+    for d in docs:                      # 토큰·지역이 일치해 찾은 문서 표시 (점수 기준으로 거를 때 이 문서는 남김)
+        d["matched"] = bool(keys & set(d["tokens"]))
     return masked_q, q_tokens, docs
 
 

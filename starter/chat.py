@@ -65,8 +65,14 @@ def _llm(messages):
         return r.json()["choices"][0]["message"]["content"]
 
 
+# 의미 유사도 하한 (.env CHAT_MIN_SCORE, 기본 0 = 끔). 토큰·지역이 일치한 문서는 점수와 상관없이 남깁니다.
+MIN_SCORE = float(os.getenv("CHAT_MIN_SCORE", "0") or 0)
+
+
 def answer(query, k=3, allowed_doc_ids=None):
     masked_q, q_tokens, docs = search(query, k, allowed_doc_ids=allowed_doc_ids)
+    if MIN_SCORE > 0:                    # 의미 검색으로만 찾은 낮은 점수 문서는 화면·LLM 모두에서 뺌
+        docs = [d for d in docs if d.get("matched") or d["score"] >= MIN_SCORE]
     context = "\n\n".join(f"[{d['doc_id']}]\n{d['masked_text']}" for d in docs)
     result = {"masked_query": masked_q, "query_tokens": q_tokens, "docs": docs, "answer": None}
     if not docs or not config.LLM_API_KEY:
