@@ -1,0 +1,2 @@
+﻿system,strict_p,strict_r,strict_f1,partial_p,partial_r,partial_f1,mask_rec,ms_per_doc
+holdout2_after,0.8673,0.9885,0.924,0.8725,0.9944,0.9295,0.9992,

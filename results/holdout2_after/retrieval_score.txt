@@ -1,0 +1,13 @@
+type                          n      Hit@1      Hit@5   Recall@5  Recall@10        MRR Confuse@10
+ALL                         155      0.806      0.839      0.674      0.747      0.824      0.275
+address_exact                 8      1.000      1.000      1.000      1.000      1.000          -
+address_partial              10      0.000      0.200      0.020      0.046      0.092          -
+homonym_role                  8      0.750      0.875      0.619      0.772      0.812      0.275
+hybrid_paraphrase            15      0.867      0.867      0.867      0.867      0.867          -
+long_doc_person               6      0.667      0.833      0.792      0.833      0.750          -
+name_topic                   29      0.828      0.862      0.829      0.879      0.843          -
+name_variant                 10      0.900      0.900      0.900      0.900      0.900          -
+semantic_no_pii              22      0.909      0.909      0.154      0.313      0.918          -
+staff_owner                  15      0.800      0.800      0.640      0.861      0.811          -
+value_exact                  20      1.000      1.000      0.929      0.995      1.000          -
+value_format_variant         12      0.750      0.750      0.750      0.750      0.750          -

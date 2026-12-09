@@ -1,0 +1,25 @@
+W1202 15:54:17.546000 89678 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+데이터 버전 v1 (rag.chunks / vault.token_map) 에 적재합니다.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5969.59it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7560.90it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1269.65it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3602.43it/s]
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]Loading weights: 100%|██████████| 138/138 [00:00<00:00, 5359.64it/s]
+A.X 파인튜닝 최고 모델 로딩 확인: 149350693 parameters
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6295.28it/s]
+/Users/kij/projects/privacy-rag-chatbot/.venv/lib/python3.12/site-packages/transformers/masking_utils.py:208: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/Users/kij/projects/privacy-rag-chatbot/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:136: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+/Users/kij/projects/privacy-rag-chatbot/.venv/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset11.py:954: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+Veil FP32 공식 디코더 초기화 · PyTorch/ONNX 최대 로짓 차이: 1.7e-05
+[v6] inproc 로딩 완료 (4.3초)
+  임베딩 861/919: 429, 5초 후 재시도
+  임베딩 917/919: 429, 2초 후 재시도
+문서 756건 → 청크 919개, 토큰 1992종 적재
+지역 토큰 28종 (시도+시군구, tokens 배열에만 추가)
+탐지+가명처리 215.5 ms/문서, 임베딩 1435.2 ms/문서 (api)
+가명처리 결과: /Users/kij/projects/privacy-rag-chatbot/outputs/pseudo_holdout2_public.jsonl
+탐지 경로: 통합(V6+하이브리드) 756건
+검수 대기열 732건 (문서 366개, 위치만 기록 · 적재는 이미 완료): /Users/kij/projects/privacy-rag-chatbot/outputs/review_queue_holdout2_public.jsonl

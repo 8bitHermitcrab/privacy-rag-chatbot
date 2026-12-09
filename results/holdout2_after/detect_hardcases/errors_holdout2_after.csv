@@ -1,0 +1,813 @@
+﻿system,doc_id,error_type,label,gold_text,pred_text,confidence,context
+holdout2_after,H20005,오탐,resident_registration_number,,118023-3131332,,-60975 법인등록번호: 【118023-3131332】 대표자: 박가담 대표 연락
+holdout2_after,H20005,오탐,person,,월 한도,, | 부서 | 휴대전화 | 【월 한도】 | |---|---|---
+holdout2_after,H20006,오탐,person,,봇,,6-09-30 15:35  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20006,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20006,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20007,오탐,person,,양수인,,31-9246-9034  [【양수인】] 성명: 임유준 (양도인의
+holdout2_after,H20007,오탐,person,,양도인,,[양수인] 성명: 임유준 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20009,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20009,오탐,address,,Vancouver,,as declined in 【Vancouver】. Please call m
+holdout2_after,H20010,오탐,person,,이의제,," 142, 11층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20010,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20014,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20016,오탐,person,,양수인,,81-8240-1245  [【양수인】] 성명: 이다서 (양도인의
+holdout2_after,H20016,오탐,person,,양도인,,[양수인] 성명: 이다서 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20021,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20021,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20022,경계 오류,person,명승아,명승아이,,"부탁드립니다. 고객: 네, 【명승아】이에요. 상담원: 주민등록번"
+holdout2_after,H20023,라벨 오류(→account_number),phone_number,+82-10-5486-6497,+82-10-5486-6497,, | | 2 | 육우율 | 【+82-10-5486-6497】 | 앱 로그인 오류 | 김
+holdout2_after,H20023,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20025,오탐,resident_registration_number,,742665443660,,774 6781 송장번호: 【742665443660】 배송업체 고객센터: 158
+holdout2_after,H20027,오탐,resident_registration_number,,834560975253,,549-1812 송장번호: 【834560975253】 배송업체 고객센터: 158
+holdout2_after,H20030,라벨 오류(→account_number),phone_number,+82-10-6927-5426,+82-10-6927-5426,, | | 3 | 안세석 | 【+82-10-6927-5426】 | 결제일 변경 | 영결 
+holdout2_after,H20030,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20031,라벨 오류(→account_number),phone_number,+82-10-4237-4090,+82-10-4237-4090,,목을 확인함. - 연락처: 【+82-10-4237-4090】 - 주소: 대구광역시 동구
+holdout2_after,H20032,오탐,person,,대기,,809966)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20033,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20033,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20033,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.08.10
+holdout2_after,H20034,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20035,오탐,person,,양수인,,98 1620 4483  [【양수인】] 성명: 김건훈 (양도인의
+holdout2_after,H20035,오탐,person,,양도인,,[양수인] 성명: 김건훈 (【양도인】의 자녀) 연락처: 010 
+holdout2_after,H20036,오탐,resident_registration_number,,691256996607,,386.5460 송장번호: 【691256996607】 배송업체 고객센터: 158
+holdout2_after,H20037,오탐,person,,봇,,6-03-19 23:04  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20037,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20037,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20038,경계 오류,phone_number,010-1647-0005,010-1647,,"4 | 제연솔 | 물류 | 【010-1647-0005】 | 9,000,000원 |"
+holdout2_after,H20038,오탐,resident_registration_number,,110432-5841802,,-52639 법인등록번호: 【110432-5841802】 대표자: 명승아 대표 연락
+holdout2_after,H20038,오탐,person,,월 한도,, | 부서 | 휴대전화 | 【월 한도】 | |---|---|---
+holdout2_after,H20039,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20039,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20039,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20040,오탐,person,,봇,,6-09-23 09:48  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20040,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20040,오탐,person,,봇,,자: 01059458219 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20040,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20042,오탐,phone_number,,.78.215,,C-841039 서버: 10【.78.215】.206 재발 방지: 모니터
+holdout2_after,H20044,오탐,person,,이의제,,114동 478호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20044,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20046,오탐,person,,이의제,," 252, 17층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20046,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20047,오탐,resident_registration_number,,309108659895,,568-2665 송장번호: 【309108659895】 배송업체 고객센터: 158
+holdout2_after,H20051,오탐,person,,대기,,49-2344  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20052,라벨 오류(→account_number),phone_number,+82-10-8307-0153,+82-10-8307-0153,, 입력해 주세요. 고객 > 【+82-10-8307-0153】 상담사 > 확인되었습니다.
+holdout2_after,H20057,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20058,오탐,person,,Saebo,,"eas stay  Dear 【Saebo】m Card,  This i"
+holdout2_after,H20058,오탐,person,,m,,"tay  Dear Saebo【m】 Card,  This is"
+holdout2_after,H20058,오탐,address,,Osaka,,as declined in 【Osaka】. Please call m
+holdout2_after,H20059,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20059,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20059,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20061,경계 오류,person,박서하,박서하이,,"부탁드립니다. 고객: 네, 【박서하】이에요. 상담원: 주민등록번"
+holdout2_after,H20063,오탐,phone_number,,7242,,께 연락 부탁드려요 (내선 【7242】 / 010-1034-651
+holdout2_after,H20064,오탐,card_number,,6,,다! 카드번호 끝자리가 53【6】4인 카드 맞죠? 상담사 >
+holdout2_after,H20065,오탐,person,,이의제,," 129, 12층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20066,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20066,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20066,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20070,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20071,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20071,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20072,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20072,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20072,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.08.09
+holdout2_after,H20073,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20073,오탐,person,,RE,,회신용 주소 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20073,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20076,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20076,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20076,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.06.22
+holdout2_after,H20078,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20078,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20078,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.01.12
+holdout2_after,H20079,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20079,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20079,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.02.20
+holdout2_after,H20080,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20081,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20081,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20081,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.06.06
+holdout2_after,H20084,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20084,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20084,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20085,오탐,person,,봇,,6-02-15 11:08  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20085,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20085,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20086,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20086,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20086,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.07.15
+holdout2_after,H20087,라벨 오류(→account_number),phone_number,+82-10-2987-9077,+82-10-2987-9077,, 입력해 주세요. 고객 > 【+82-10-2987-9077】 상담사 > 확인되었습니다.
+holdout2_after,H20090,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20090,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20090,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.02.27
+holdout2_after,H20092,라벨 오류(→account_number),phone_number,+82-10-6469-3182,+82-10-6469-3182,, 입력해 주세요. 고객 > 【+82-10-6469-3182】 상담사 > 확인되었습니다.
+holdout2_after,H20094,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20094,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20094,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.05.22
+holdout2_after,H20095,오탐,resident_registration_number,,347148496078,,94743765 송장번호: 【347148496078】 배송업체 고객센터: 158
+holdout2_after,H20100,오탐,person,,이의제,," 124, 17층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20100,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20101,오탐,phone_number,,.163.193,,C-833303 서버: 10【.163.193】.240 재발 방지: 모니터
+holdout2_after,H20102,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20102,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20102,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20103,오탐,resident_registration_number,,836111174895,,574-4936 송장번호: 【836111174895】 배송업체 고객센터: 158
+holdout2_after,H20108,오탐,person,,봇,,6-08-25 15:50  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20108,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20108,오탐,person,,봇,,자: 01072998948 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20108,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20112,오탐,person,,봇,,6-03-08 14:11  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20112,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20112,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20113,오탐,person,,봇,,6-09-19 12:41  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20113,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20113,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20117,오탐,person,,Sae,,"eas stay  Dear 【Sae】bom Card,  This"
+holdout2_after,H20117,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20118,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20118,오탐,person,,Sydney,,as declined in 【Sydney】. Please call m
+holdout2_after,H20120,오탐,resident_registration_number,,111263-5511895,,-93835 법인등록번호: 【111263-5511895】 대표자: 문승빈 대표 연락
+holdout2_after,H20121,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20121,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20121,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20123,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20123,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20124,오탐,resident_registration_number,,712268782883,,361-9696 송장번호: 【712268782883】 배송업체 고객센터: 158
+holdout2_after,H20126,오탐,address,,우이역 2번,, 오전 9시 장소: 북한산 【우이역 2번】 출구 참가 신청은 총무 형
+holdout2_after,H20127,오탐,resident_registration_number,,436240532677,,121-6271 송장번호: 【436240532677】 배송업체 고객센터: 158
+holdout2_after,H20129,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20130,오탐,resident_registration_number,,423038897911,,360-0786 송장번호: 【423038897911】 배송업체 고객센터: 158
+holdout2_after,H20131,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20131,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20131,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20133,오탐,resident_registration_number,,653158940381,,392-9826 송장번호: 【653158940381】 배송업체 고객센터: 158
+holdout2_after,H20134,오탐,person,,이의제,,101동 167호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20134,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20135,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20136,오탐,person,,이의제,,06동 1328호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20136,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20140,오탐,person,,귀가,,채호 고객 연회비 문의 후 【귀가】 10:33 송형리 고객 방
+holdout2_after,H20140,오탐,person,,정지,,0648-6745-0658 【정지】) 11:47 김동진 고객 
+holdout2_after,H20141,오탐,person,,이의제,,05동 1158호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20141,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20142,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 제갈우솔 주민등록
+holdout2_after,H20142,오탐,person,,양수인,,72-0609-8316  [【양수인】] 성명: 정규영 (양도인의
+holdout2_after,H20142,오탐,person,,양도인,,[양수인] 성명: 정규영 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20144,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20144,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20144,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.08.22
+holdout2_after,H20145,오탐,person,,이의제,,"로 274, 7층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20145,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20146,오탐,person,,양수인,,590191474615  [【양수인】] 성명: 김진철 (양도인의
+holdout2_after,H20146,오탐,person,,양도,,[양수인] 성명: 김진철 (【양도】인의 배우자) 연락처: 01
+holdout2_after,H20147,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20147,오탐,person,,Sydney,,as declined in 【Sydney】. Please call m
+holdout2_after,H20149,라벨 오류(→account_number),phone_number,+82-10-5490-0584,+82-10-5490-0584,, 입력해 주세요. 고객 > 【+82-10-5490-0584】 상담사 > 확인되었습니다.
+holdout2_after,H20151,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20151,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20151,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20153,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20153,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20153,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20155,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 제도우 주민등록번
+holdout2_after,H20155,오탐,person,,양수인,,02-6713-2851  [【양수인】] 성명: 김범 (양도인의 
+holdout2_after,H20155,오탐,person,,양도인,, [양수인] 성명: 김범 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20156,오탐,phone_number,,3290,,께 연락 부탁드려요 (내선 【3290】 / 010-5418-364
+holdout2_after,H20158,오탐,person,,봇,,6-06-04 13:38  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20158,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20158,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20159,경계 오류,phone_number,공일공 일사일이 사육이일,일공 일사일이,, 입력해 주세요. 사용자: 【공일공 일사일이 사육이일】 봇: 확인되었습니다. 분실
+holdout2_after,H20159,오탐,person,,봇,,6-06-04 16:34  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20159,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20159,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20162,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20164,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20164,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20164,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.04.21
+holdout2_after,H20167,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20168,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20168,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20168,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.01.14
+holdout2_after,H20170,오탐,person,,이의제,," 167, 11층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20170,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20173,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20173,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20173,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20175,오탐,resident_registration_number,,110842-4103474,,-76303 법인등록번호: 【110842-4103474】 대표자: 지건원 대표 연락
+holdout2_after,H20176,오탐,resident_registration_number,,115376-3223893,,-27860 법인등록번호: 【115376-3223893】 대표자: 선형민 대표 연락
+holdout2_after,H20178,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20178,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20178,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20179,오탐,resident_registration_number,,556970118065,,351-1969 송장번호: 【556970118065】 배송업체 고객센터: 158
+holdout2_after,H20183,오탐,person,,이의제,, 한빛대로 107  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20183,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20189,오탐,person,,봇,,6-03-23 15:23  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20189,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20189,오탐,person,,봇,,자: 01019539157 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20189,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20190,오탐,resident_registration_number,,456356347565,,788-8527 송장번호: 【456356347565】 배송업체 고객센터: 158
+holdout2_after,H20191,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 김가슬 주민등록번
+holdout2_after,H20191,오탐,person,,양수인,,50-9184-5968  [【양수인】] 성명: 임은미 (양도인의
+holdout2_after,H20191,오탐,person,,양도인,,[양수인] 성명: 임은미 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20192,오탐,person,,봇,,6-01-15 08:41  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20192,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20192,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20193,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20193,오탐,address,,Vancouver,,as declined in 【Vancouver】. Please call m
+holdout2_after,H20194,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20194,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20194,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20195,오탐,person,,이의제,,삼산동 827-5  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20195,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20196,라벨 오류(→account_number),phone_number,+82-10-6958-3431,+82-10-6958-3431,, | | 8 | 이현별 | 【+82-10-6958-3431】 | 한도 문의 | 예훈 |
+holdout2_after,H20196,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20197,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20197,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20197,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20198,오탐,resident_registration_number,,116492-7511961,,-80892 법인등록번호: 【116492-7511961】 대표자: 편준석 대표 연락
+holdout2_after,H20199,오탐,phone_number,,10.104.13.105,,INC-311959 서버: 【10.104.13.105】 재발 방지: 모니터링 임계
+holdout2_after,H20200,경계 오류,person,박혜나,박혜나이,,"부탁드립니다. 고객: 네, 【박혜나】이에요. 상담원: 주민등록번"
+holdout2_after,H20202,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20203,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20203,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 남궁연민 주민등록
+holdout2_after,H20203,오탐,person,,양수인,,88-7189-4603  [【양수인】] 성명: 도수우 (양도인의
+holdout2_after,H20203,오탐,person,,양도인,,[양수인] 성명: 도수우 (【양도인】의 자녀) 연락처: 010 
+holdout2_after,H20204,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 염도온 주민등록번
+holdout2_after,H20204,오탐,person,,양수인,,51-3753-5197  [【양수인】] 성명: 제갈우솔 (양도인
+holdout2_after,H20204,오탐,person,,양도인,,양수인] 성명: 제갈우솔 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20206,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20206,오탐,person,,RE,,ple.kr 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20206,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20208,오탐,person,,이의제,,"로 131, 8층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20208,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20210,오탐,person,,이의제,,15동 1701호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20210,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20214,오탐,person,,이의제,,송도동 868-7  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20214,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20215,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20215,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20215,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20216,오탐,person,,봇,,6-10-26 04:36  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20216,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20216,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20217,라벨 오류(→account_number),phone_number,+82-10-7616-3749,+82-10-7616-3749,, 입력해 주세요. 고객 > 【+82-10-7616-3749】 상담사 > 확인되었습니다.
+holdout2_after,H20218,오탐,resident_registration_number,,287244530227,,212-1719 송장번호: 【287244530227】 배송업체 고객센터: 158
+holdout2_after,H20223,오탐,phone_number,,5885,,께 연락 부탁드려요 (내선 【5885】 / 010.3199.251
+holdout2_after,H20224,오탐,person,,봇,,6-03-05 19:54  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20224,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20224,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20225,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20225,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20225,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.05.07
+holdout2_after,H20226,오탐,resident_registration_number,,122138036960,,813 0203 송장번호: 【122138036960】 배송업체 고객센터: 158
+holdout2_after,H20227,오탐,resident_registration_number,,238736715675,,514-9383 송장번호: 【238736715675】 배송업체 고객센터: 158
+holdout2_after,H20233,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20233,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20234,오탐,person,,이의제,,"길 106, 3층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20234,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20237,오탐,person,,대기,,916 정지)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20239,오탐,phone_number,,4475,,께 연락 부탁드려요 (내선 【4475】 / 010 6108 813
+holdout2_after,H20240,경계 오류,person,박서하,박서하이,,"부탁드립니다. 고객: 네, 【박서하】이에요. 상담원: 주민등록번"
+holdout2_after,H20241,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20243,오탐,phone_number,,.42.225,,C-552966 서버: 10【.42.225】.167 재발 방지: 모니터
+holdout2_after,H20244,오탐,person,,이의제,,"로 244, 6층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20244,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20245,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20245,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 주종람 주민등록번
+holdout2_after,H20245,오탐,person,,양수인,,64-3500-8607  [【양수인】] 성명: 이보규 (양도인의
+holdout2_after,H20245,오탐,person,,양도인,,[양수인] 성명: 이보규 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20246,오탐,resident_registration_number,,290467893661,,323.9989 송장번호: 【290467893661】 배송업체 고객센터: 158
+holdout2_after,H20247,경계 오류,person,예훈,예,,9963 | 한도 문의 | 【예훈】 | | 6 | 홍규린 | 
+holdout2_after,H20247,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20249,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20249,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20249,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.02.15
+holdout2_after,H20251,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20252,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20254,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20256,오탐,person,,봇,,6-09-08 20:04  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20256,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20256,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20257,오탐,phone_number,,5068,,께 연락 부탁드려요 (내선 【5068】 / 010.6911.749
+holdout2_after,H20258,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20258,오탐,person,,대상,, | 변린 팀장 |  1. 【대상】 고객: 장혁 (4518 5
+holdout2_after,H20258,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20258,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.04.24
+holdout2_after,H20259,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20259,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20259,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.04.16
+holdout2_after,H20263,오탐,resident_registration_number,,114971-5190723,,-75603 법인등록번호: 【114971-5190723】 대표자: 이서원 대표 연락
+holdout2_after,H20264,오탐,person,,대기,,문의 후 귀가  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20265,오탐,person,,봇,,6-03-22 23:29  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20265,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20265,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20266,오탐,resident_registration_number,,110186-2250646,,-15033 법인등록번호: 【110186-2250646】 대표자: 박지연 대표 연락
+holdout2_after,H20267,오탐,person,,귀가,,한수 고객 연회비 문의 후 【귀가】 14:03 김채호 고객 방
+holdout2_after,H20268,오탐,person,,양수인,,33-2825-0597  [【양수인】] 성명: 추유아 (양도인의
+holdout2_after,H20268,오탐,person,,양도인,,[양수인] 성명: 추유아 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20270,오탐,person,,이의제,,14동 1533호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20270,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20271,오탐,phone_number,,10.219.75.239,,INC-706416 서버: 【10.219.75.239】 재발 방지: 모니터링 임계
+holdout2_after,H20272,라벨 오류(→account_number),phone_number,+82-10-6808-0177,+82-10-6808-0177,, 입력해 주세요. 고객 > 【+82-10-6808-0177】 상담사 > 확인되었습니다.
+holdout2_after,H20272,오탐,card_number,,6,,다! 카드번호 끝자리가 58【6】3인 카드 맞죠? 상담사 >
+holdout2_after,H20273,오탐,resident_registration_number,,114439923216,,49751832 송장번호: 【114439923216】 배송업체 고객센터: 158
+holdout2_after,H20276,오탐,person,,대기,,916 정지)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20279,오탐,person,,봇,,6-09-01 23:38  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20279,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20279,오탐,person,,봇,,자: 01027001138 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20279,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20280,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20280,오탐,person,,양수인,,407626586158  [【양수인】] 성명: 지건원 (양도인의
+holdout2_after,H20280,오탐,person,,양도인,,[양수인] 성명: 지건원 (【양도인】의 부모) 연락처: +82 
+holdout2_after,H20281,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20282,오탐,person,,양수인,,50 9184 5968  [【양수인】] 성명: 정유미 (양도인의
+holdout2_after,H20282,오탐,person,,양도,,[양수인] 성명: 정유미 (【양도】인의 자녀) 연락처: 010
+holdout2_after,H20289,경계 오류,person,변혁,변,,안내 후 심사 대기. 담당 【변혁】. 후속 조치: 서류 접수 
+holdout2_after,H20291,오탐,phone_number,,7384,,께 연락 부탁드려요 (내선 【7384】 / 010-6384-366
+holdout2_after,H20294,오탐,resident_registration_number,,132378049447,,315-3397 송장번호: 【132378049447】 배송업체 고객센터: 158
+holdout2_after,H20295,오탐,person,,이의제,,"길 239, 6층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20295,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20296,라벨 오류(→account_number),phone_number,+82-10-2708-5990,+82-10-2708-5990,,목을 확인함. - 연락처: 【+82-10-2708-5990】 - 이메일: bkang90
+holdout2_after,H20297,오탐,person,,봇,,6-02-12 02:58  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20297,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20297,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20299,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20299,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20299,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20302,오탐,person,,이의제,,"솜로 25, 5층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20302,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20303,오탐,person,,봇,,6-01-01 05:28  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20303,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20303,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20308,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20308,오탐,person,,R,,ple.kr 제목: RE: 【R】E: 카드론 중도상환 수수료
+holdout2_after,H20308,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20309,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20315,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20315,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20316,오탐,resident_registration_number,,111867-9246058,,-22486 법인등록번호: 【111867-9246058】 대표자: 김진철 대표 연락
+holdout2_after,H20317,미탐,person,설담,,,도 일시 상향 처리] 고객 【설담】 요청으로 10월 26일부터
+holdout2_after,H20318,경계 오류,person,박현아,박현아이,,"부탁드립니다. 고객: 네, 【박현아】이에요. 상담원: 주민등록번"
+holdout2_after,H20320,오탐,resident_registration_number,,655803843706,,153.1014 송장번호: 【655803843706】 배송업체 고객센터: 158
+holdout2_after,H20322,라벨 오류(→account_number),phone_number,+82-10-2174-7077,+82-10-2174-7077,,맞아요. 상담원: 연락처는 【+82-10-2174-7077】 그대로 사용하시나요? 고객
+holdout2_after,H20324,오탐,person,,봇,,6-05-10 18:35  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20324,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20324,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20332,오탐,person,,이의제,,09동 1232호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20334,오탐,person,,봇,,6-04-02 05:41  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20334,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20334,오탐,person,,봇,,자: 01048292752 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20334,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20336,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20336,오탐,address,,Vancouver,,as declined in 【Vancouver】. Please call m
+holdout2_after,H20337,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20337,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20337,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.08.13
+holdout2_after,H20339,오탐,person,,이의제,,"로 211, 2층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20339,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20341,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20343,오탐,resident_registration_number,,830453351812,,50666769 송장번호: 【830453351812】 배송업체 고객센터: 158
+holdout2_after,H20346,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20346,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20346,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.06.08
+holdout2_after,H20347,오탐,person,,이의제,,구 이음길 209  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20347,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20348,라벨 오류(→account_number),phone_number,+82-10-4747-2383,+82-10-4747-2383,, | | 2 | 공태슬 | 【+82-10-4747-2383】 | 한도 문의 | 표진규 
+holdout2_after,H20348,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20349,라벨 오류(→person),phone_number,공일공 오삼구이 구팔이육,공일공 오삼구이 구팔이육,, 입력해 주세요. 사용자: 【공일공 오삼구이 구팔이육】 봇: 확인되었습니다. 분실
+holdout2_after,H20349,오탐,person,,봇,,6-01-26 13:00  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20349,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20349,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20350,오탐,person,,봇,,6-01-01 09:06  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20350,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20350,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20354,오탐,person,,이의제,,08동 1902호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20354,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20355,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20355,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20355,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20356,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20356,오탐,person,,RE,,ple.kr 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20356,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20358,오탐,person,,이의제,,"루로 39, 8층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20358,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20359,라벨 오류(→account_number),phone_number,+82 10-6131-2104,+82 10-6131-2104,,구 한빛대로 43 연락처: 【+82 10-6131-2104】 송장번호: 82964289
+holdout2_after,H20359,오탐,resident_registration_number,,829642897824,,131-2104 송장번호: 【829642897824】 배송업체 고객센터: 158
+holdout2_after,H20361,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20362,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20362,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20362,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20367,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20367,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20367,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.10.13
+holdout2_after,H20368,오탐,person,,이의제,,"길 199, 5층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20368,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20369,경계 오류,person,국현나,국현나이,,"부탁드립니다. 고객: 네, 【국현나】이에요. 상담원: 주민등록번"
+holdout2_after,H20370,오탐,phone_number,,6078,,께 연락 부탁드려요 (내선 【6078】 / 010-4311-622
+holdout2_after,H20371,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20371,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20371,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.02.09
+holdout2_after,H20372,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20374,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20375,오탐,person,,양수인,,58-2701-7840  [【양수인】] 성명: 김나원 (양도인의
+holdout2_after,H20375,오탐,person,,양도인,,[양수인] 성명: 김나원 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20376,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20376,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20376,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.03.15
+holdout2_after,H20377,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20377,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20377,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20383,오탐,person,,양수인,,82 9814 0354  [【양수인】] 성명: 정유미 (양도인의
+holdout2_after,H20383,오탐,person,,양도,,[양수인] 성명: 정유미 (【양도】인의 자녀) 연락처: +82
+holdout2_after,H20384,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20384,오탐,person,,재수강,,| 2026-05-23 | 【재수강】 필요 | | 노연훈 | 차
+holdout2_after,H20384,오탐,person,,재수강,,| 2026-04-07 | 【재수강】 필요 |  미이수자는 이번
+holdout2_after,H20389,라벨 오류(→account_number),phone_number,+82-10-9138-2971,+82-10-9138-2971,, 입력해 주세요. 고객 > 【+82-10-9138-2971】 상담사 > 확인되었습니다.
+holdout2_after,H20395,오탐,phone_number,,.108.165,,C-701011 서버: 10【.108.165】.123 재발 방지: 모니터
+holdout2_after,H20397,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20397,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20397,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.05.11
+holdout2_after,H20399,오탐,phone_number,,7159,,께 연락 부탁드려요 (내선 【7159】 / 010-8526-881
+holdout2_after,H20400,오탐,person,,대기,,210 정지)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20403,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20403,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20403,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.05.02
+holdout2_after,H20404,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20404,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20404,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.10.17
+holdout2_after,H20405,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20405,오탐,person,,E,,le.kr 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20405,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20410,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20410,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20410,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.10.04
+holdout2_after,H20411,오탐,person,,이의제,,01동 1732호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20411,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20413,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20414,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20414,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 맹연결 주민등록번
+holdout2_after,H20414,오탐,person,,양수인,,49 6875 3151  [【양수인】] 성명: 임은미 (양도인의
+holdout2_after,H20414,오탐,person,,양도인,,[양수인] 성명: 임은미 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20415,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20415,오탐,person,,Sydney,,as declined in 【Sydney】. Please call m
+holdout2_after,H20416,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20416,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20416,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20418,오탐,person,,이의제,,"로 269, 6층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20418,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20420,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20420,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20420,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.07.21
+holdout2_after,H20421,오탐,person,,이의제,,15동 1914호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20421,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20422,오탐,resident_registration_number,,118018-6028557,,-47196 법인등록번호: 【118018-6028557】 대표자: 김경현 대표 연락
+holdout2_after,H20423,오탐,person,,대기,,2859143  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20424,오탐,card_number,,6926,,합니다! 카드번호 끝자리가 【6926】인 카드 맞죠? 상담사 > 
+holdout2_after,H20426,오탐,person,,대기,,76-0127  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20428,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20428,오탐,person,,Vancouver,,as declined in 【Vancouver】. Please call m
+holdout2_after,H20432,오탐,person,,대기,, 1701호)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20434,오탐,person,,봇,,6-07-15 23:14  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20434,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20434,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20438,오탐,person,,이의제,,114동 478호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20438,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20440,오탐,resident_registration_number,,997727308115,,68496566 송장번호: 【997727308115】 배송업체 고객센터: 158
+holdout2_after,H20441,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20441,오탐,person,,RE,,ple.kr 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20441,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20442,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20442,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20442,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.04.11
+holdout2_after,H20443,오탐,resident_registration_number,,861676863341,,970-2163 송장번호: 【861676863341】 배송업체 고객센터: 158
+holdout2_after,H20444,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20444,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20444,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20447,라벨 오류(→account_number),phone_number,+82-10-5731-8997,+82-10-5731-8997,,목을 확인함. - 연락처: 【+82-10-5731-8997】 - 주소: 전북특별자치도 
+holdout2_after,H20448,오탐,resident_registration_number,,118798-1879812,,-52598 법인등록번호: 【118798-1879812】 대표자: 김현서 대표 연락
+holdout2_after,H20453,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20453,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20453,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.07.13
+holdout2_after,H20456,오탐,resident_registration_number,,116091-9440908,,-34730 법인등록번호: 【116091-9440908】 대표자: 국범 대표 연락처
+holdout2_after,H20457,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20457,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20457,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20458,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20458,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20458,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20460,오탐,person,,봇,,6-04-23 10:52  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20460,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20460,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20463,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20463,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20463,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20464,오탐,person,,이의제,,삼산동 827-5  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20464,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20465,오탐,person,,대기,,문의 후 귀가  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20466,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20468,오탐,resident_registration_number,,115182-,,-91498 법인등록번호: 【115182-】8802227 대표자: 박형
+holdout2_after,H20468,오탐,resident_registration_number,,02227,,등록번호: 115182-88【02227】 대표자: 박형성 대표 연락
+holdout2_after,H20470,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20470,오탐,person,,R,,le.net 제목: RE: 【R】E: 카드론 중도상환 수수료
+holdout2_after,H20470,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20472,경계 오류,person,추유아,추유,,용 내역 증빙 발급 대상: 【추유아】 (주민등록번호 771211
+holdout2_after,H20473,오탐,person,,RE,,xample.com 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20473,오탐,person,,RE,,le.com 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20473,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20474,오탐,person,,지인 권유,,"60.0954 해지 사유: 【지인 권유】 처리: 즉시 해지, 미결제"
+holdout2_after,H20475,오탐,resident_registration_number,,796709377139,,868-7369 송장번호: 【796709377139】 배송업체 고객센터: 158
+holdout2_after,H20477,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20480,오탐,person,,이의제,,덕구 솔빛길 15  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20480,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20482,오탐,person,,이의제,,17동 2188호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20482,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20484,오탐,phone_number,,4347,,께 연락 부탁드려요 (내선 【4347】 / 01097115356)
+holdout2_after,H20485,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20485,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20485,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20487,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20487,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20487,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.08.23
+holdout2_after,H20488,오탐,person,,이의제,,시 솔빛길 155  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20488,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20489,오탐,phone_number,,.41.221,,C-416007 서버: 10【.41.221】.180 재발 방지: 모니터
+holdout2_after,H20490,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20490,오탐,address,,Osaka,,as declined in 【Osaka】. Please call m
+holdout2_after,H20493,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20494,미탐,person,공지별,,,도 일시 상향 처리] 고객 【공지별】 요청으로 03월 18일부터
+holdout2_after,H20495,오탐,person,,이의제,,12동 2333호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20495,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20496,오탐,phone_number,,.211.212.145,,C-476730 서버: 10【.211.212.145】 재발 방지: 모니터링 임계
+holdout2_after,H20497,경계 오류,person,어세별,어,,"요. 상담원: 알겠습니다. 【어세별】 고객님, 서류 접수 후 영"
+holdout2_after,H20497,경계 오류,person,어세별,어,,로 드리겠습니다.  요약: 【어세별】 고객 채무조정(분할 상환)
+holdout2_after,H20499,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20499,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20501,오탐,person,,지인,,"99.6004 해지 사유: 【지인】 권유 처리: 즉시 해지, "
+holdout2_after,H20503,경계 오류,person,변혁,변,,안내 후 심사 대기. 담당 【변혁】. 후속 조치: 서류 접수 
+holdout2_after,H20504,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20505,경계 오류,person,영결,영,,177 | 결제일 변경 | 【영결】 | | 8 | 차준우 | 
+holdout2_after,H20505,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20506,오탐,resident_registration_number,,115516-8510680,,-15922 법인등록번호: 【115516-8510680】 대표자: 어하솔 대표 연락
+holdout2_after,H20507,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 김보슬 주민등록번
+holdout2_after,H20507,오탐,person,,양수인,,28-9169-5825  [【양수인】] 성명: 박서하 (양도인의
+holdout2_after,H20507,오탐,person,,양도인,,[양수인] 성명: 박서하 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20508,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20508,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20508,오탐,person,,기안,,빙 서류 1부  채권관리팀 【기안】 2026.01.05
+holdout2_after,H20510,오탐,resident_registration_number,,243557348281,,959-4484 송장번호: 【243557348281】 배송업체 고객센터: 158
+holdout2_after,H20513,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20514,오탐,account_number,,57734,,업자등록번호: 576-22-【57734】 법인등록번호: 119542
+holdout2_after,H20514,오탐,resident_registration_number,,119542-2577900,,-57734 법인등록번호: 【119542-2577900】 대표자: 천민결 대표 연락
+holdout2_after,H20514,오탐,person,,월 한도,, | 부서 | 휴대전화 | 【월 한도】 | |---|---|---
+holdout2_after,H20518,라벨 오류(→account_number),phone_number,+82-10-7131-5536,+82-10-7131-5536,,목을 확인함. - 연락처: 【+82-10-7131-5536】 - 이메일: park.hy
+holdout2_after,H20519,오탐,person,,RE,,mple.co.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20519,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20520,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20520,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20520,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.01.20
+holdout2_after,H20521,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20521,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20521,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.08.11
+holdout2_after,H20522,오탐,person,,봇,,6-01-27 03:52  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20522,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20522,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20524,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20524,오탐,person,,Sydney,,as declined in 【Sydney】. Please call m
+holdout2_after,H20525,오탐,person,,봇,,6-10-04 04:52  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20525,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20525,오탐,person,,봇,,자: 01014317839 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20525,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20526,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20526,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20526,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20528,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20529,오탐,person,,봇,,6-07-25 00:44  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20529,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20529,오탐,person,,봇,,자: 01076842942 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20529,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20531,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20531,오탐,person,,양수인,,264550541112  [【양수인】] 성명: 공도서 (양도인의
+holdout2_after,H20531,오탐,person,,양도인,,[양수인] 성명: 공도서 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20534,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 서희진 주민등록번
+holdout2_after,H20534,오탐,person,,양수인,,91-7934-3600  [【양수인】] 성명: 추소빈 (양도인의
+holdout2_after,H20534,오탐,person,,양도인,,[양수인] 성명: 추소빈 (【양도인】의 부모) 연락처: +82-
+holdout2_after,H20537,경계 오류,person,이나우,이나,,송: 등기우편 발송 처리: 【이나우】
+holdout2_after,H20542,경계 오류,person,김우성,김우성이,,"부탁드립니다. 고객: 네, 【김우성】이에요. 상담원: 주민등록번"
+holdout2_after,H20542,라벨 오류(→account_number),phone_number,+82-10-7938-5355,+82-10-7938-5355,,맞아요. 상담원: 연락처는 【+82-10-7938-5355】 그대로 사용하시나요? 고객
+holdout2_after,H20544,오탐,phone_number,,.77.147,,C-888611 서버: 10【.77.147】.47 재발 방지: 모니터링
+holdout2_after,H20544,오탐,phone_number,,47,, 서버: 10.77.147.【47】 재발 방지: 모니터링 임계
+holdout2_after,H20545,라벨 오류(→account_number),phone_number,+82-10-7791-7246,+82-10-7791-7246,,15동 2653호 연락처: 【+82-10-7791-7246】 송장번호: 69807767
+holdout2_after,H20545,오탐,resident_registration_number,,698077675531,,791-7246 송장번호: 【698077675531】 배송업체 고객센터: 158
+holdout2_after,H20546,경계 오류,person,서문규성,서문규성이,,"부탁드립니다. 고객: 네, 【서문규성】이에요. 상담원: 주민등록번"
+holdout2_after,H20547,오탐,resident_registration_number,,111791-8513091,,-17444 법인등록번호: 【111791-8513091】 대표자: 왕도우 대표 연락
+holdout2_after,H20549,오탐,phone_number,,4491,,께 연락 부탁드려요 (내선 【4491】 / 010-3780-753
+holdout2_after,H20552,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20553,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20553,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 국도진 주민등록번
+holdout2_after,H20553,오탐,person,,양수인,,73-4686-7815  [【양수인】] 성명: 김한 (양도인의 
+holdout2_after,H20553,오탐,person,,양도인,, [양수인] 성명: 김한 (【양도인】의 부모) 연락처: 010 
+holdout2_after,H20554,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20554,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20554,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.08.05
+holdout2_after,H20559,오탐,person,,봇,,6-09-30 19:43  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20559,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20559,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20560,오탐,resident_registration_number,,260783201380,,186-1333 송장번호: 【260783201380】 배송업체 고객센터: 158
+holdout2_after,H20561,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20562,오탐,person,,양수인,,388940520784  [【양수인】] 성명: 유채호 (양도인의
+holdout2_after,H20562,오탐,person,,양도인,,[양수인] 성명: 유채호 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20563,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20563,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20563,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.09.20
+holdout2_after,H20564,오탐,resident_registration_number,,113026-5389020,,-31747 법인등록번호: 【113026-5389020】 대표자: 마형원 대표 연락
+holdout2_after,H20565,오탐,resident_registration_number,,224093247992,,191-5254 송장번호: 【224093247992】 배송업체 고객센터: 158
+holdout2_after,H20569,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20569,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20569,오탐,person,,기안,,빙 서류 1부  여신관리팀 【기안】 2026.01.05
+holdout2_after,H20570,라벨 오류(→account_number),phone_number,+82-10-6884-8375,+82-10-6884-8375,,맞아요. 상담원: 연락처는 【+82-10-6884-8375】 그대로 사용하시나요? 고객
+holdout2_after,H20573,오탐,resident_registration_number,,751062593926,,94917328 송장번호: 【751062593926】 배송업체 고객센터: 158
+holdout2_after,H20577,오탐,person,,이의제,,93호 (삼천동)  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20577,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20579,오탐,person,,귀가,, 고객 한도 상향 문의 후 【귀가】 15:58 김동진 고객 포
+holdout2_after,H20579,오탐,person,,대기,,856 정지)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20580,오탐,person,,대기,,73-8798  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20582,오탐,person,,양수인,,43-7520-7034  [【양수인】] 성명: 변지빈 (양도인의
+holdout2_after,H20582,오탐,person,,양도인,,[양수인] 성명: 변지빈 (【양도인】의 부모) 연락처: 010 
+holdout2_after,H20586,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20586,오탐,person,,RE,,ple.kr 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20586,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20587,경계 오류,person,국서린,국,,송: 등기우편 발송 처리: 【국서린】
+holdout2_after,H20589,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20591,경계 오류,person,양 건,건,,8137로 주셔도 됩니다. 【양 건】 드림
+holdout2_after,H20591,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20591,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20591,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20594,오탐,person,,이의제,,송도동 868-7  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20594,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20595,오탐,resident_registration_number,,111465-4279721,,-97350 법인등록번호: 【111465-4279721】 대표자: 성결 대표 연락처
+holdout2_after,H20597,오탐,person,,봇,,6-09-16 23:46  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20597,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20597,오탐,person,,봇,,자: 01030695672 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20597,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20599,라벨 오류(→account_number),phone_number,+82-10-8795-6067,+82-10-8795-6067,,11호 (삼계동) 연락처: 【+82-10-8795-6067】 송장번호: 32024589
+holdout2_after,H20599,오탐,resident_registration_number,,320245890147,,795-6067 송장번호: 【320245890147】 배송업체 고객센터: 158
+holdout2_after,H20600,오탐,phone_number,,5885,,께 연락 부탁드려요 (내선 【5885】 / 010-3199-251
+holdout2_after,H20604,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20604,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20605,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 표진결 주민등록번
+holdout2_after,H20605,오탐,person,,양수인,,98 5625 1425  [【양수인】] 성명: 장동율 (양도인의
+holdout2_after,H20605,오탐,person,,양도,,[양수인] 성명: 장동율 (【양도】인의 자녀) 연락처: +82
+holdout2_after,H20606,오탐,resident_registration_number,,671107041994,,440-5456 송장번호: 【671107041994】 배송업체 고객센터: 158
+holdout2_after,H20609,오탐,resident_registration_number,,560388336346,,571-2017 송장번호: 【560388336346】 배송업체 고객센터: 158
+holdout2_after,H20610,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20611,오탐,person,,봇,,6-08-30 22:34  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20611,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20611,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20612,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20612,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20612,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.10.18
+holdout2_after,H20614,오탐,person,,RE,,xample.org 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20614,오탐,person,,RE,,le.org 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20614,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20615,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20615,오탐,address,,Osaka,,as declined in 【Osaka】. Please call m
+holdout2_after,H20617,오탐,account_number,,69391,,업자등록번호: 718-57-【69391】 법인등록번호: 113009
+holdout2_after,H20617,오탐,resident_registration_number,,113009-1116257,,-69391 법인등록번호: 【113009-1116257】 대표자: 나영람 대표 연락
+holdout2_after,H20618,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20620,오탐,resident_registration_number,,134026691474,,675-1810 송장번호: 【134026691474】 배송업체 고객센터: 158
+holdout2_after,H20621,오탐,person,,봇,,6-09-15 13:42  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20621,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20621,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20625,오탐,resident_registration_number,,995450569900,,32800564 송장번호: 【995450569900】 배송업체 고객센터: 158
+holdout2_after,H20626,오탐,person,,봇,,6-04-30 18:26  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20626,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20626,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20629,라벨 오류(→account_number),phone_number,+82-10-6131-2104,+82-10-6131-2104,, 입력해 주세요. 고객 > 【+82-10-6131-2104】 상담사 > 확인되었습니다.
+holdout2_after,H20633,오탐,person,,RE,,xample.net 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20633,오탐,person,,RE,,le.net 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20633,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20634,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20634,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20634,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.07.31
+holdout2_after,H20636,오탐,person,,양수인,,75 3967 0771  [【양수인】] 성명: 공도서 (양도인의
+holdout2_after,H20636,오탐,person,,양도인,,[양수인] 성명: 공도서 (【양도인】의 부모) 연락처: +82-
+holdout2_after,H20638,오탐,resident_registration_number,,119741-4167687,,-78645 법인등록번호: 【119741-4167687】 대표자: 옥윤규 대표 연락
+holdout2_after,H20639,오탐,resident_registration_number,,110918-6070927,,-83517 법인등록번호: 【110918-6070927】 대표자: 우성훈 대표 연락
+holdout2_after,H20639,오탐,person,,재무,, | | 4 | 어유민 | 【재무】 | 010-3860-943
+holdout2_after,H20639,오탐,person,,재무,, | | 5 | 정현영 | 【재무】 | 010-2227-244
+holdout2_after,H20639,오탐,person,,재무,, | | 6 | 제연솔 | 【재무】 | 010-1647-000
+holdout2_after,H20642,경계 오류,person,박형성,박형성이,,"부탁드립니다. 고객: 네, 【박형성】이에요. 상담원: 주민등록번"
+holdout2_after,H20645,오탐,person,,대기,,동 339호)  특이사항: 【대기】 고객 많아 번호표 추가 발
+holdout2_after,H20648,오탐,person,,이의제,," 185, 15층  제목: 【이의제】기에 대한 처리 결과 회신 "
+holdout2_after,H20648,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20649,라벨 오류(→account_number),phone_number,+82-10-1345-8131,+82-10-1345-8131,,목을 확인함. - 연락처: 【+82-10-1345-8131】 - 주소: (41708) 
+holdout2_after,H20652,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 김상민 주민등록번
+holdout2_after,H20652,오탐,person,,양수인,,79-5798-3987  [【양수인】] 성명: 공희나 (양도인의
+holdout2_after,H20652,오탐,person,,양도인,,[양수인] 성명: 공희나 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20653,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20655,오탐,person,,이의제,,344호 (달동)  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20655,오탐,person,,이의,,서 제기하신 카드 이용대금 【이의】제기 건에 대해 아래와 같이
+holdout2_after,H20658,라벨 오류(→account_number),phone_number,+82-10-1270-3833,+82-10-1270-3833,, 입력해 주세요. 고객 > 【+82-10-1270-3833】 상담사 > 확인되었습니다.
+holdout2_after,H20663,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20663,오탐,person,,미이,,-03-21 | 완료 |  【미이】수자는 이번 달 말까지 온라
+holdout2_after,H20665,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20665,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20665,오탐,person,,기안,,빙 서류 1부  고객경험팀 【기안】 2026.08.24
+holdout2_after,H20666,오탐,person,,Sae,,"eas stay  Dear 【Sae】bom Card,  This"
+holdout2_after,H20669,오탐,resident_registration_number,,113004-5036466,,-18889 법인등록번호: 【113004-5036466】 대표자: 민라경 대표 연락
+holdout2_after,H20672,오탐,person,,봇,,6-06-24 06:12  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20672,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20672,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20674,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20675,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20676,오탐,resident_registration_number,,405971229047,,254-6255 송장번호: 【405971229047】 배송업체 고객센터: 158
+holdout2_after,H20678,오탐,phone_number,,.,,C-785583 서버: 10【.】130.160.22 재발 방
+holdout2_after,H20678,오탐,phone_number,,.,,5583 서버: 10.130【.】160.22 재발 방지: 모
+holdout2_after,H20679,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 김정빈 주민등록번
+holdout2_after,H20679,오탐,person,,양수인,,68-8639-5177  [【양수인】] 성명: 길결 (양도인의 
+holdout2_after,H20679,오탐,person,,양도인,, [양수인] 성명: 길결 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20681,오탐,person,,봇,,6-09-14 05:26  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20681,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20681,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20684,라벨 오류(→person),phone_number,공일공 오구사육 구이팔일,공일공 오구사육 구이팔일,, 입력해 주세요. 사용자: 【공일공 오구사육 구이팔일】 봇: 확인되었습니다. 분실
+holdout2_after,H20684,오탐,person,,봇,,6-10-12 07:45  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20684,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20684,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20685,오탐,person,,봇,,6-05-22 10:03  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20685,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20685,오탐,person,,봇,,자: 01059710267 【봇】: 확인되었습니다. 분실 신
+holdout2_after,H20685,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20687,오탐,person,,양수인,,582891695825  [【양수인】] 성명: 진규석 (양도인의
+holdout2_after,H20687,오탐,person,,양도인,,[양수인] 성명: 진규석 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20688,경계 오류,address,(28197) 충청북도 청주시 흥덕구 버들로 70,28197,,mple.com - 주소: 【(28197) 충청북도 청주시 흥덕구 버들로 70】 - 결제 계좌: 누리은행 
+holdout2_after,H20690,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20690,오탐,person,,양도인,,포인트 이관 신청서  [【양도인】] 성명: 박주혁 주민등록번
+holdout2_after,H20690,오탐,person,,양수인,,05-2120-0706  [【양수인】] 성명: 곽한수 (양도인의
+holdout2_after,H20690,오탐,person,,양도인,,[양수인] 성명: 곽한수 (【양도인】의 자녀) 연락처: 010-
+holdout2_after,H20691,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20692,오탐,resident_registration_number,,816084654975,,749-7044 송장번호: 【816084654975】 배송업체 고객센터: 158
+holdout2_after,H20693,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20693,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20694,라벨 오류(→account_number),phone_number,+82-10-9048-9864,+82-10-9048-9864,, | | 2 | 최라나 | 【+82-10-9048-9864】 | 한도 문의 | 예훈 |
+holdout2_after,H20694,라벨 오류(→account_number),phone_number,+82-10-8373-0466,+82-10-8373-0466,,석 | | 4 | 변혁 | 【+82-10-8373-0466】 | 한도 문의 | 예훈 |
+holdout2_after,H20694,오탐,person,,배정,, 연락처 | 요청 내용 | 【배정】 | |---|---|---
+holdout2_after,H20696,오탐,person,,이의제,,102동 794호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20696,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20697,오탐,person,,이의제,,111동 350호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20698,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20698,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20698,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.03.13
+holdout2_after,H20702,경계 오류,person,국서린,국,,송: 등기우편 발송 처리: 【국서린】
+holdout2_after,H20708,오탐,person,,이의제,,344호 (달동)  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20709,오탐,resident_registration_number,,111150-5588989,,-76580 법인등록번호: 【111150-5588989】 대표자: 민상미 대표 연락
+holdout2_after,H20710,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20710,오탐,address,,Lisbon,,as declined in 【Lisbon】. Please call m
+holdout2_after,H20711,오탐,resident_registration_number,,211860045982,,866-0617 송장번호: 【211860045982】 배송업체 고객센터: 158
+holdout2_after,H20713,오탐,resident_registration_number,,923395972294,,244-2858 송장번호: 【923395972294】 배송업체 고객센터: 158
+holdout2_after,H20714,오탐,resident_registration_number,,418101392430,,222-3475 송장번호: 【418101392430】 배송업체 고객센터: 158
+holdout2_after,H20715,오탐,card_number,,86,,다! 카드번호 끝자리가 93【86】인 카드 맞죠? 상담사 > 
+holdout2_after,H20716,오탐,person,,봇,,6-06-18 04:01  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20716,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20716,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20719,오탐,resident_registration_number,,538314452132,,776-0127 송장번호: 【538314452132】 배송업체 고객센터: 158
+holdout2_after,H20721,오탐,person,,봇,,6-04-24 00:40  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20721,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20721,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20723,오탐,resident_registration_number,,115084-7226967,,-47689 법인등록번호: 【115084-7226967】 대표자: 도한하 대표 연락
+holdout2_after,H20723,오탐,person,,월 한도,, | 부서 | 휴대전화 | 【월 한도】 | |---|---|---
+holdout2_after,H20724,오탐,person,,이의제,,산동 421-19  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20724,오탐,person,,이의제,,서 제기하신 카드 이용대금 【이의제】기 건에 대해 아래와 같이 
+holdout2_after,H20725,경계 오류,phone_number,공일공 이오칠일 삼삼팔일,일공 이오칠일 삼삼팔일,, 입력해 주세요. 사용자: 【공일공 이오칠일 삼삼팔일】 봇: 확인되었습니다. 분실
+holdout2_after,H20725,오탐,person,,봇,,6-01-12 21:28  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20725,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20725,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20726,오탐,person,,봇,,6-01-14 14:14  【봇】: 무엇을 도와드릴까요? 사
+holdout2_after,H20726,오탐,person,,봇,, 사용자: 카드 분실했어요 【봇】: 본인 확인을 위해 성함을
+holdout2_after,H20726,오탐,person,,봇,,자: 재발급은 언제 돼요? 【봇】: 영업일 기준 5일 이내에
+holdout2_after,H20731,오탐,resident_registration_number,,110243-5717202,,-98421 법인등록번호: 【110243-5717202】 대표자: 박규온 대표 연락
+holdout2_after,H20733,오탐,person,,RE,,example.kr 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20733,오탐,person,,RE,,ple.kr 제목: RE: 【RE】: 카드론 중도상환 수수료 
+holdout2_after,H20733,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20737,오탐,person,,양수인,,67 1131 8036  [【양수인】] 성명: 국도진 (양도인의
+holdout2_after,H20737,오탐,person,,양도인,,[양수인] 성명: 국도진 (【양도인】의 부모) 연락처: 010-
+holdout2_after,H20738,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 5
+holdout2_after,H20742,오탐,person,,이의제,,56호 (단계동)  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20743,오탐,person,,이수일,,장  | 이름 | 직급 | 【이수일】 | 비고 | |---|--
+holdout2_after,H20744,오탐,person,,기안,,예외 처리 승인 요청  | 【기안】 | 검토 | 승인 | |-
+holdout2_after,H20744,오탐,person,,우수,,년 이상 연체 없이 이용한 【우수】 고객임. 4. 첨부: 증빙
+holdout2_after,H20744,오탐,person,,기안,, 서류 1부  소비자보호팀 【기안】 2026.08.23
+holdout2_after,H20745,오탐,person,,귀가,, 고객 한도 상향 문의 후 【귀가】 15:10 남궁우담님 카드
+holdout2_after,H20747,오탐,person,,이의제,,12동 2423호  제목: 【이의제】기에 대한 처리 결과 회신 
+holdout2_after,H20747,오탐,person,,이의제기,,서 제기하신 카드 이용대금 【이의제기】 건에 대해 아래와 같이 회
+holdout2_after,H20748,오탐,person,,RE,, 고객 회신용 주소 제목: 【RE】: RE: 카드론 중도상환 
+holdout2_after,H20748,오탐,person,,E,,신용 주소 제목: RE: R【E】: 카드론 중도상환 수수료 
+holdout2_after,H20748,오탐,person,,건은,, 문의하신 카드론 중도상환 【건은】 팀장 확인 결과 수수료 전
+holdout2_after,H20749,오탐,person,,Saebom,,"eas stay  Dear 【Saebom】 Card,  This is"
+holdout2_after,H20749,오탐,person,,Vancouver,,as declined in 【Vancouver】. Please call m
+holdout2_after,H20751,경계 오류,person,양유영,유영,,인 후 이관 완료 처리자: 【양유영】
+holdout2_after,H20751,오탐,person,,양수인,,938276069210  [【양수인】] 성명: 김진철 (양도인의
+holdout2_after,H20751,오탐,person,,양도인,,[양수인] 성명: 김진철 (【양도인】의 배우자) 연락처: 010
+holdout2_after,H20752,오탐,phone_number,,44.,,-549217 서버: 10.【44.】203.127 재발 방지: 
+holdout2_after,H20753,오탐,phone_number,,.,,C-817085 서버: 10【.】139.109.120 재발 
+holdout2_after,H20753,오탐,phone_number,,.,,7085 서버: 10.139【.】109.120 재발 방지: 
