@@ -1,0 +1,13 @@
+﻿item,n,holdout2_after
+josa_attached (person),712,1.0
+spaced_name (person),523,1.0
+given_only (person),1034,1.0
+phone_format_variant (phone_number),670,0.9582089552238806
+homonym (person),1053,1.0
+[추가] person form=full,2790,0.9992831541218637
+[추가] person form=spaced,100,1.0
+[추가] person form=given,286,1.0
+[추가] decoy_company_phone 오탐수,90,172
+[추가] decoy_words 오탐수,15,12
+[추가] decoy_numbers 오탐수,185,219
+[추가] no_pii 오탐수,17,15
